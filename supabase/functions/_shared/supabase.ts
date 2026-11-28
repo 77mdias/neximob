@@ -1,7 +1,7 @@
 // Cliente do Supabase com a chave secreta (service_role).
 // Só pode ser usado nas Edge Functions: ele ignora a RLS (ADR-0004).
 
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.118.0";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.119.2";
 import { variavel } from "./seguranca.ts";
 
 export function clienteAdmin(): SupabaseClient {
