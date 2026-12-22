@@ -1,8 +1,6 @@
-import {
-  normalizarAbaPainel,
-  PainelUnicoShell,
-} from "@/features/painel/painel-unico-shell";
+import { PainelUnicoShell } from "@/features/painel/painel-unico-shell";
 import { normalizarFiltroCobranca } from "@/lib/cobrancas-filter";
+import { normalizarAbaPainel } from "@/lib/painel-aba";
 import { carregarPainelDoMes } from "@/server/queries/painel";
 
 export const dynamic = "force-dynamic";

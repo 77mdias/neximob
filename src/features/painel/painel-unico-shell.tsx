@@ -24,6 +24,7 @@ import type {
   ResumoDoMesRow,
 } from "@/lib/database.types";
 import { compararDias, mesParametro } from "@/lib/dates";
+import type { AbaPainel } from "@/lib/painel-aba";
 import {
   arquivarClienteAction,
   excluirClienteAction,
@@ -37,12 +38,6 @@ import type { PainelMensalData } from "@/server/queries/painel";
 import { ResumoMesStrip } from "./resumo-mes-strip";
 import { TopBar } from "./top-bar";
 
-export type AbaPainel = "cobrancas" | "obrigacoes" | "regua";
-
-export function normalizarAbaPainel(raw?: string | null): AbaPainel {
-  if (raw === "obrigacoes" || raw === "regua") return raw;
-  return "cobrancas";
-}
 
 interface PainelUnicoShellProps {
   dadosIniciais: PainelMensalData;
