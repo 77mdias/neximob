@@ -13,6 +13,10 @@ const FONTS = [
     src: path.join(root, "node_modules", "@fontsource-variable", "newsreader", "files", "newsreader-latin-wght-normal.woff2"),
     dest: path.join(outDir, "newsreader-latin-wght-normal.woff2"),
   },
+  {
+    src: path.join(root, "node_modules", "@fontsource-variable", "bricolage-grotesque", "files", "bricolage-grotesque-latin-wght-normal.woff2"),
+    dest: path.join(outDir, "bricolage-grotesque-latin-wght-normal.woff2"),
+  },
 ];
 
 mkdirSync(outDir, { recursive: true });
