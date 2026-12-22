@@ -52,6 +52,9 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     return NextResponse.next();
   }
 
+  // Lido antes do getUser(), que apaga os cookies de uma sessão vencida. O code-verifier do login não conta.
+  const tinhaSessao = request.cookies.getAll().some(({ name }) => /^sb-.+-auth-token(\.\d+)?$/.test(name));
+  const cabecalhosSessao: Record<string, string> = {};
   let response = NextResponse.next({
     request,
   });
@@ -61,7 +64,9 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookiesToSet) {
+      setAll(cookiesToSet, headers) {
+        // O Supabase só manda os cabeçalhos na primeira gravação: acumula para não perdê-los na segunda.
+        Object.assign(cabecalhosSessao, headers);
         for (const { name, value } of cookiesToSet) {
           request.cookies.set(name, value);
         }
@@ -72,6 +77,9 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
         for (const { name, value, options } of cookiesToSet) {
           response.cookies.set(name, value, options);
+        }
+        for (const [nome, valor] of Object.entries(cabecalhosSessao)) {
+          response.headers.set(nome, valor);
         }
       },
     },
@@ -85,29 +93,29 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     return response;
   }
 
-  const rotaProtegida =
-    pathname === "/" || pathname.startsWith("/primeiros-passos");
-
-  if (!user && rotaProtegida) {
-    const urlDestino = request.nextUrl.clone();
-    urlDestino.pathname = "/entrar";
-    urlDestino.search = "";
-    const redirectResponse = NextResponse.redirect(urlDestino);
+  // Reescrita e redirecionamento são respostas novas: precisam levar os cookies e o no-store da sessão renovada.
+  const comSessao = (destino: NextResponse) => {
     for (const cookie of response.cookies.getAll()) {
-      redirectResponse.cookies.set(cookie);
+      destino.cookies.set(cookie);
     }
-    return redirectResponse;
+    for (const [nome, valor] of Object.entries(cabecalhosSessao)) {
+      destino.headers.set(nome, valor);
+    }
+    return destino;
+  };
+  const irPara = (caminho: string) => comSessao(NextResponse.redirect(new URL(caminho, request.url)));
+
+  if (!user && pathname === "/") {
+    // Sessão vencida volta ao login; só quem chega sem sessão nenhuma vê a landing.
+    return tinhaSessao ? irPara("/entrar") : comSessao(NextResponse.rewrite(new URL("/inicio", request.url)));
+  }
+
+  if (!user && pathname.startsWith("/primeiros-passos")) {
+    return irPara("/entrar");
   }
 
   if (user && ROTAS_AUTENTICACAO.has(pathname)) {
-    const urlDestino = request.nextUrl.clone();
-    urlDestino.pathname = "/";
-    urlDestino.search = "";
-    const redirectResponse = NextResponse.redirect(urlDestino);
-    for (const cookie of response.cookies.getAll()) {
-      redirectResponse.cookies.set(cookie);
-    }
-    return redirectResponse;
+    return irPara("/");
   }
 
   return response;
