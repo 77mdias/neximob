@@ -4,6 +4,8 @@ packages:
 
 allowBuilds:
   esbuild: true
+  # Sem isto o pnpm acusa ERR_PNPM_IGNORED_BUILDS na instalação.
+  supabase: true
   workerd: true
 
 minimumReleaseAgeExclude:

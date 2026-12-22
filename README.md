@@ -27,11 +27,11 @@ O backend fica em [`supabase/`](supabase) e cobre as fases F2 (base) e F3 (cobra
 - `supabase/tests/database/`: 175 testes pgTAP;
 - `supabase/setup/agendar_rotina.sql`: agendamento da rotina, rodado uma vez por ambiente.
 
-Para rodar os testes, com a [CLI do Supabase](https://supabase.com/docs/guides/local-development/cli/getting-started), o Docker e o [Deno](https://deno.com) instalados:
+Para rodar os testes, com o Docker e o [Deno](https://deno.com) instalados (a CLI do Supabase vem no `pnpm install`, na mesma versão do CI):
 
 ```bash
-supabase start
-supabase test db
+pnpm docker:up
+pnpm db:test
 deno test supabase/functions/_shared
 ```
 
@@ -45,13 +45,26 @@ O app web fica em [`src/`](src) e usa Next.js 16 (App Router) empacotado com `vi
 
 ### Desenvolvimento local
 
+Tudo roda na sua máquina, em containers Docker: Postgres, login (Auth), API, Edge Functions, Studio e uma caixa de e-mail local. Nada vai para servidor de desenvolvimento.
+
 ```bash
-cp .env.example .env.local
 pnpm install
-pnpm dev
+pnpm docker:up     # sobe o Supabase local e aplica as migrações
+pnpm dev:local     # app em http://127.0.0.1:3000, já ligado ao Supabase local
 ```
 
-Preencha `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` no `.env.local` apontando para o Supabase local (`supabase start`) ou projeto de desenvolvimento. Nunca exponha `SUPABASE_SERVICE_ROLE_KEY` no app web.
+O `dev:local` lê a URL e a chave pública do `supabase status` na hora e passa só essas duas para o app: não precisa de `.env.local`, e as chaves secretas não chegam ao app web (ADR-0004).
+
+| O quê | Endereço |
+| --- | --- |
+| App | http://127.0.0.1:3000 |
+| Studio (ver e editar o banco) | http://127.0.0.1:54323 |
+| E-mails de login e senha | http://127.0.0.1:54324 |
+| Postgres | `postgresql://postgres:postgres@127.0.0.1:54322/postgres` |
+
+Outros comandos: `pnpm docker:status` (endereços e chaves locais), `pnpm db:reset` (apaga o banco local e reaplica migrações e `seed.sql`), `pnpm docker:down` (para os containers e mantém os dados).
+
+Para usar outro projeto Supabase, copie `.env.example` para `.env.local`, preencha as variáveis e rode `pnpm dev`. Nunca exponha `SUPABASE_SERVICE_ROLE_KEY` no app web.
 
 ### Verificações
 
