@@ -9,11 +9,18 @@
     "not_found_handling": "none",
     "binding": "ASSETS"
   },
-  "previews": {
-    "vars": {
-      "NEXT_PUBLIC_SITE_URL": "https://preview.neximob.app"
-    }
+  "routes": [{ "pattern": "neximob.wdias.tech", "custom_domain": true }],
+  // Um endereço só: os cookies e os links dos e-mails valem para o domínio acima.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Valores públicos, lidos quando o Worker roda. Nenhuma chave secreta entra aqui (ADR-0004).
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://neximob.wdias.tech",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://fykfknqrhjoooeshutos.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_1bETLt6RdIkMmACVkCpz7w_Kq1G6zc8"
   },
+  // Prévias de PR ficam sem Supabase até existir um projeto de testes: nunca apontar para o de produção.
+  "previews": {},
   "observability": {
     "enabled": true
   }

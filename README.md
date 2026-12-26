@@ -15,6 +15,7 @@ Sistema simples para o contador autônomo ou de escritório pequeno: cadastra o 
 | [Design System](docs/Design%20System.md) | Tokens claro/escuro, contraste WCAG, telas, microcopy e acessibilidade |
 | [Arquitetura](docs/Arquitetura.md) | Componentes, esquema físico, segurança, ambientes e publicação |
 | [Plano de Engenharia Frontend](docs/Plano%20de%20Engenharia%20Frontend.md) | Desenho de sistemas do app Next.js e tarefas atômicas (`FE-01` a `FE-10`) |
+| [Publicação](docs/Publica%C3%A7%C3%A3o.md) | Como colocar no ar em neximob.wdias.tech e como voltar atrás |
 | [API](docs/API.md) | O que o front chama para cada tela e ação |
 | [ADRs](docs/adr/README.md) | Decisões de arquitetura, uma por arquivo |
 

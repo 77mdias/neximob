@@ -4,6 +4,8 @@ import { ToastProvider } from "@/components/ui/toast-region";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Sem a base, a imagem de compartilhamento sairia com endereço errado.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://127.0.0.1:3000"),
   title: {
     default: "Neximob · Controle mensal de escritório contábil",
     template: "%s · Neximob",

@@ -247,10 +247,15 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
-# Uncomment to customize email template
-# [auth.email.template.invite]
-# subject = "You have been invited"
-# content_path = "./supabase/templates/invite.html"
+# Neximob: modelos em português (ADR-0008). O link leva o token direto ao /auth/callback do app, e não o
+# {{ .ConfirmationURL }} padrão, que só funciona no mesmo navegador em que a conta foi criada (PKCE).
+[auth.email.template.confirmation]
+subject = "Confirme o seu e-mail no Neximob"
+content_path = "./supabase/templates/confirmacao.html"
+
+[auth.email.template.recovery]
+subject = "Crie uma nova senha no Neximob"
+content_path = "./supabase/templates/recuperacao.html"
 
 # Uncomment to customize notification email template
 # [auth.email.notification.password_changed]
@@ -435,3 +440,15 @@ verify_jwt = false
 # Chamada pelo app com a sessão do contador.
 [functions.excluir-conta]
 verify_jwt = true
+
+# Produção: valores que trocam os locais no `supabase config push` (docs/Publicação.md).
+[remotes.producao]
+project_id = "fykfknqrhjoooeshutos"
+
+[remotes.producao.auth]
+site_url = "https://neximob.wdias.tech"
+additional_redirect_urls = ["https://neximob.wdias.tech/**"]
+
+# Localmente dá para pedir um e-mail por segundo.
+[remotes.producao.auth.email]
+max_frequency = "1m0s"

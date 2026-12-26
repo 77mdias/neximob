@@ -14,6 +14,8 @@ import { Topo } from "@/features/landing/topo";
 import "@/features/landing/landing.css";
 
 export const metadata: Metadata = {
+  // A raiz mostra esta mesma página a quem não tem sessão.
+  alternates: { canonical: "/" },
   title: { absolute: "Neximob · Cobrança de honorários e prazos para contadores" },
   description:
     "O Neximob lembra os seus clientes do honorário, mostra quem ainda deve e guarda os prazos do mês. Para o contador que trabalha sozinho ou em escritório pequeno.",

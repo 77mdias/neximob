@@ -2,21 +2,14 @@ import { createServerClient } from "@supabase/ssr";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/database.types";
+import { urlDoProximoCaminho } from "@/lib/proximo-caminho";
 import { VERSAO_TERMOS_ATUAL } from "@/lib/validation";
-
-function sanitizarProximoCaminho(raw: string | null): string {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) {
-    return "/";
-  }
-  return raw;
-}
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const code = searchParams.get("code");
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
-  const nextPath = sanitizarProximoCaminho(searchParams.get("next"));
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -25,8 +18,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(new URL("/entrar", request.url));
   }
 
-  const destination = new URL(nextPath, request.url);
-  const response = NextResponse.redirect(destination);
+  const response = NextResponse.redirect(urlDoProximoCaminho(searchParams.get("next"), request.url));
 
   const supabase = createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
     cookies: {
