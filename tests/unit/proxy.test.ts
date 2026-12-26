@@ -56,4 +56,15 @@ describe("proxy", () => {
     expect(res.headers.get("x-middleware-rewrite")).toBeNull();
     expect(res.headers.get("location")).toBeNull();
   });
+
+  it("troca http por https em produção, sem perder o caminho", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://neximob.wdias.tech");
+    const res = await proxy(new NextRequest("http://neximob.wdias.tech/entrar?erro=x"));
+    expect(res.status).toBe(308);
+    expect(res.headers.get("location")).toBe("https://neximob.wdias.tech/entrar?erro=x");
+    const segura = await proxy(new NextRequest("https://neximob.wdias.tech/entrar"));
+    expect(segura.headers.get("location")).toBeNull();
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "http://127.0.0.1:3000");
+    expect((await visitar("/entrar")).headers.get("location")).toBeNull();
+  });
 });
