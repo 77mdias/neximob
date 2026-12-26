@@ -41,6 +41,13 @@ function eArquivoEstatico(pathname: string): boolean {
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
 
+  // Senha e cookies só por conexão segura. No desenvolvimento o endereço do site é http, e nada muda.
+  if (request.nextUrl.protocol === "http:" && process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://")) {
+    const seguro = new URL(request.url);
+    seguro.protocol = "https:";
+    return NextResponse.redirect(seguro, 308);
+  }
+
   if (eArquivoEstatico(pathname)) {
     return NextResponse.next();
   }
