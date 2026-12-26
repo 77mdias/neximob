@@ -287,7 +287,8 @@ flowchart LR
 ```
 
 - **Implementado** em [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), a cada pull request e a cada push na `main`: o banco sobe no Supabase local (`supabase db start`), recebe as migrações e roda `supabase test db`; as Edge Functions passam por `deno check` e `deno test`. Quando o app Next.js existir, entram também a verificação de tipos, o lint e os testes do app.
-- **(proposto)** O restante desta seção: publicação nos ambientes de testes e de produção.
+- O passo a passo da produção está em [Publicação](./Publica%C3%A7%C3%A3o.md).
+- **(proposto)** O ambiente de testes e a publicação automática.
 - Depois do merge: as migrações são aplicadas no projeto de testes (`supabase db push`) e o Worker de testes é publicado.
 - Produção: publicação manual, primeiro as migrações e depois o Worker.
 - Os tipos TypeScript do banco são gerados pela CLI (`supabase gen types`) a cada migração (ADR-0006).
@@ -323,7 +324,7 @@ Os preços mudam. Conferir na hora de contratar.
 
 | Item | Situação | Quando |
 |---|---|---|
-| Domínio do Neximob | Registrar e autenticar o domínio de onde saem os e-mails (ADR-0007) | Antes de abrir o cadastro ao público e antes da F3 |
+| Domínio do Neximob | App em `neximob.wdias.tech`. Falta autenticar `mail.neximob.wdias.tech`, de onde saem os e-mails (ADR-0007) | Antes de abrir o cadastro ao público e antes da F3 |
 | CAPTCHA no login e no cadastro | **(proposto)** Cloudflare Turnstile (ADR-0008) | Antes de abrir o cadastro ao público |
 | Textos padrão da régua | O esquema usa textos iniciais. Revisar com o PMM e validar com um contador | F2 |
 | Datas do calendário padrão de 2026 | Datas de exemplo; conferir com um contador | Antes do uso com dados reais |
