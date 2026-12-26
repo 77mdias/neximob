@@ -392,7 +392,8 @@ export function PainelConfirmarEmail({ email }: { email: string }) {
 
       {reenviado ? (
         <p className="rounded-[6px] border border-[var(--nx-status-paid-border)] bg-[var(--nx-status-paid-bg)] p-3 text-[13px] text-[var(--nx-status-paid-fg)]">
-          Novo link enviado. Confira também a caixa de spam.
+          Se este cadastro ainda precisa de confirmação, o link chega em instantes. Confira também a caixa de spam.
+          Para pedir outro, aguarde 1 minuto.
         </p>
       ) : null}
 
