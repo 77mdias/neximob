@@ -14,9 +14,10 @@
   "workers_dev": false,
   "preview_urls": false,
   // Valores públicos, lidos quando o Worker roda. Nenhuma chave secreta entra aqui (ADR-0004).
-  // Faltam NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY do projeto de produção: sem elas o login não abre.
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://neximob.wdias.tech"
+    "NEXT_PUBLIC_SITE_URL": "https://neximob.wdias.tech",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://fykfknqrhjoooeshutos.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_1bETLt6RdIkMmACVkCpz7w_Kq1G6zc8"
   },
   // Prévias de PR ficam sem Supabase até existir um projeto de testes: nunca apontar para o de produção.
   "previews": {},

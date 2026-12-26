@@ -442,14 +442,13 @@ verify_jwt = false
 verify_jwt = true
 
 # Produção: valores que trocam os locais no `supabase config push` (docs/Publicação.md).
-# A CLI recusa um project_id inválido em qualquer comando, por isso o bloco só entra com a referência real.
-# [remotes.producao]
-# project_id = "<referência do projeto>"
-#
-# [remotes.producao.auth]
-# site_url = "https://neximob.wdias.tech"
-# additional_redirect_urls = ["https://neximob.wdias.tech/**"]
-#
+[remotes.producao]
+project_id = "fykfknqrhjoooeshutos"
+
+[remotes.producao.auth]
+site_url = "https://neximob.wdias.tech"
+additional_redirect_urls = ["https://neximob.wdias.tech/**"]
+
 # Localmente dá para pedir um e-mail por segundo.
-# [remotes.producao.auth.email]
-# max_frequency = "1m0s"
+[remotes.producao.auth.email]
+max_frequency = "1m0s"

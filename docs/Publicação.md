@@ -27,25 +27,22 @@ Crie o projeto `neximob` na região **South America (São Paulo)** e guarde a se
 
 O e-mail embutido do Supabase é só para teste. Sem este passo, quem cria conta não recebe a confirmação.
 
-1. No Resend, adicione o domínio `mail.neximob.wdias.tech` e crie na Cloudflare os registros que ele pedir (SPF, DKIM e DMARC).
-2. Desligue o rastreamento de abertura e de clique (RNF-14).
-3. Crie uma chave só de envio, restrita a esse domínio.
-4. No Supabase, em Authentication > SMTP, preencha: servidor `smtp.resend.com`, porta `465`, usuário `resend`, a chave como senha e o remetente `Neximob <conta@mail.neximob.wdias.tech>`.
+1. Na validação, os e-mails saem de `neximob@77mdevseven.tech`, domínio já verificado no Resend. O domínio próprio, `mail.neximob.wdias.tech`, fica para antes de abrir ao público.
+2. Confira que o rastreamento de abertura e de clique está desligado nesse domínio (RNF-14).
+3. Crie uma chave só do Neximob, com permissão só de envio e restrita a esse domínio.
+4. No Supabase, em Authentication > SMTP, preencha: servidor `smtp.resend.com`, porta `465`, usuário `resend`, a chave como senha, remetente `neximob@77mdevseven.tech` e nome `Neximob`.
 5. Em Authentication > Rate Limits, suba o limite de e-mails para 30 por hora.
 
 ### 3. Ligar o repositório ao projeto
 
-1. Em `wrangler.jsonc`, acrescente a `vars` o endereço (`https://<referência>.supabase.co`) e a chave pública.
-2. No fim de `supabase/config.toml`, tire o comentário do bloco `[remotes.producao]` e coloque a referência.
-3. **Leve as duas mudanças para a `main` antes de continuar.** Se ficarem só na sua máquina, o próximo deploy sai sem o endereço do Supabase e derruba o login.
-4. Entre na CLI e ligue o projeto:
+O endereço e a chave pública já estão em `vars` no `wrangler.jsonc`, e a referência em `[remotes.producao]` no `supabase/config.toml`. Se o projeto mudar, troque nos dois arquivos e **leve a mudança para a `main` antes de publicar**.
 
 ```bash
 pnpm exec supabase login
 ```
 
 ```bash
-pnpm exec supabase link --project-ref <referência>
+pnpm exec supabase link --project-ref fykfknqrhjoooeshutos
 ```
 
 ### 4. Banco e login
@@ -60,7 +57,7 @@ pnpm exec supabase db push --dry-run
 pnpm exec supabase db push
 ```
 
-O mesmo para a configuração do login (endereço do site, limites e e-mails em português). O `diff` precisa citar `[remotes.producao]`, com o endereço `https://neximob.wdias.tech`. Se aparecer `127.0.0.1`, pare: o bloco do passo 3 não foi reconhecido. O `push` mostra cada diferença e pergunta: aceite só a parte de **auth**.
+O mesmo para a configuração do login (endereço do site, limites e e-mails em português). O `diff` precisa citar `[remotes.producao]`, com o endereço `https://neximob.wdias.tech`. Se aparecer `127.0.0.1`, pare: o bloco não foi reconhecido. O `push` mostra cada diferença e pergunta: aceite só a parte de **auth**.
 
 ```bash
 pnpm exec supabase config diff
@@ -97,7 +94,7 @@ Use `run`: `pnpm deploy` sozinho é outro comando do pnpm. Não pode haver `.env
 
 ## Ligar os lembretes
 
-**A partir daqui o sistema manda e-mail de verdade para os clientes dos contadores.** Siga a [API](API.md), seção 6 (variáveis das funções, publicação, agendamento e avisos do Resend), com `NEXIMOB_EMAIL_REMETENTE` em `lembretes@mail.neximob.wdias.tech`.
+**A partir daqui o sistema manda e-mail de verdade para os clientes dos contadores.** Siga a [API](API.md), seção 6 (variáveis das funções, publicação, agendamento e avisos do Resend), com `NEXIMOB_EMAIL_REMETENTE` em `lembretes@mail.neximob.wdias.tech`. Os lembretes esperam o domínio próprio: um cliente marcando spam em `77mdevseven.tech` prejudicaria os outros sistemas que enviam por ele.
 
 ## Próximas publicações
 
@@ -121,6 +118,7 @@ select cron.unschedule('neximob-enviar-lembretes');
 ## Antes de abrir ao público
 
 - [ ] Cloudflare Workers pago (o gratuito limita a 10 ms de processamento por pedido) e Supabase pago (o gratuito pausa projeto parado e não faz o backup diário da RNF-12).
+- [ ] Domínio de envio próprio, `mail.neximob.wdias.tech`, verificado no Resend com SPF, DKIM e DMARC (RNF-14).
 - [ ] Turnstile no cadastro, no login e na recuperação de senha (ADR-0008).
 - [ ] Página com botão para confirmar o e-mail. Hoje o link confirma ao ser aberto, e um antivírus de e-mail que visita links pode gastá-lo antes da pessoa.
 - [ ] Datas do calendário fiscal conferidas por um contador.
