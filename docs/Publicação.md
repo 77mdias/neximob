@@ -10,6 +10,7 @@ Este roteiro publica em **modo de validação**: planos gratuitos, poucos contad
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `vars` do `wrangler.jsonc` | Não. O que protege os dados são as regras de acesso do banco (RLS) |
 | Senha do banco | Gerenciador de senhas | **Sim** |
+| `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`, da publicação automática | Ambiente `producao` do GitHub, que só a `main` pode usar | **Sim** |
 | Chave do Resend para o login | Painel do Supabase, em Authentication > SMTP | **Sim** |
 | Chave do Resend para os lembretes, segredo do Cron e segredo dos avisos | Segredos das Edge Functions | **Sim** |
 
@@ -103,7 +104,7 @@ Use `run`: `pnpm deploy` sozinho é outro comando do pnpm. Não pode haver `.env
 O Turnstile confere se quem usa o cadastro, o login e a recuperação de senha é uma pessoa. **A ordem importa:** se o Supabase exigir a verificação antes de o site mostrá-la, ninguém consegue entrar.
 
 1. (Feito.) Na Cloudflare, em **Turnstile**, crie um widget no modo **Managed** para `neximob.wdias.tech`. Ele gera uma chave do site (pública) e uma chave secreta.
-2. A chave do site fica em `vars` no `wrangler.jsonc`, como `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Leve para a `main` e publique o site.
+2. A chave do site fica em `vars` no `wrangler.jsonc`, como `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Leve para a `main` e espere a publicação terminar.
 3. Confira que a verificação aparece em `https://neximob.wdias.tech/entrar`.
 4. Só então, no Supabase, em Authentication > Attack Protection, ligue o CAPTCHA, escolha **Turnstile** e cole a chave **secreta**.
 5. Entre com uma conta, para confirmar.
@@ -114,7 +115,29 @@ Para ver a verificação no desenvolvimento, rode `NEXT_PUBLIC_TURNSTILE_SITE_KE
 
 ## Próximas publicações
 
-Depois do merge na `main`, com o CI verde: primeiro as migrações (`supabase db push`), depois o que tiver mudado em login (`supabase config push`) e funções (`supabase functions deploy <nome>`), e por fim o app (`pnpm run deploy`).
+**O app é publicado sozinho.** Depois do merge na `main`, com as verificações verdes, o passo **Publicar em produção** do [CI](../.github/workflows/ci.yml) gera o build e publica.
+
+**O Supabase continua à mão**, porque uma migração errada em produção não tem volta simples. Se o merge mudou migrações, funções, e-mails do login ou o `supabase/config.toml`, o passo para com um erro e o site fica na versão anterior. Então:
+
+1. Atualize a sua cópia, para não aplicar uma versão velha: `git switch main` e `git pull`.
+2. Aplique o que mudou, nesta ordem: migrações (`supabase db push`), login (`supabase config push`) e funções (`supabase functions deploy <nome>`).
+3. Confira que não sobrou nada: `supabase db push --dry-run` não pode listar migração.
+4. No GitHub, em **Actions > CI > Run workflow**, rode na `main`. Rodar à mão pula essa conferência e publica o app.
+
+Enquanto isso não for feito, os próximos merges também esperam.
+
+### Ligar a publicação automática
+
+Uma vez só. O ambiente `producao` do GitHub já existe, só aceita a `main` e já guarda o `CLOUDFLARE_ACCOUNT_ID`. Falta o token: sem ele, a publicação falha a cada merge.
+
+1. Na Cloudflare, em **My Profile > API Tokens > Create Token**, use o modelo **Edit Cloudflare Workers**. Limite à sua conta e à zona `wdias.tech`.
+2. Guarde o token no GitHub. O comando pede o valor sem mostrá-lo na tela:
+
+```bash
+gh secret set CLOUDFLARE_API_TOKEN --env producao --repo 77mdias/neximob
+```
+
+Para publicar do seu computador, `pnpm run deploy` continua valendo, com os cuidados do [passo 6](#6-app).
 
 ## Voltar atrás
 
@@ -125,6 +148,8 @@ pnpm exec wrangler rollback
 ```
 
 O comando volta o app para a versão anterior. Ele **não** desfaz migrações: mudança no banco se corrige com uma migração nova.
+
+O próximo merge na `main` publica de novo. Antes dele, reverta no código o que causou o problema.
 
 Ele também não para os lembretes. Para isso, rode no editor SQL do Supabase:
 
