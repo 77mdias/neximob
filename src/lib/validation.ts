@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { CanalEnvio, FormaPagamento, TipoCliente } from "./database.types";
 import { parseBRLInput } from "./format";
 
-export const VERSAO_TERMOS_ATUAL = "2026-11-27";
+export const VERSAO_TERMOS_ATUAL = "2026-12-26";
 
 export function normalizarTelefoneBR(raw: string): string | null {
   const trimmed = raw.trim();
@@ -130,12 +130,22 @@ export const salvarPerfilSchema = z.object({
     .transform((v) => (v && v.length > 0 ? v : null)),
 });
 
+const captchaTokenSchema = z.string().max(2048).optional();
+
+/** Link dos e-mails de confirmação e de nova senha (supabase/templates). */
+export const linkDeAcessoSchema = z.object({
+  token_hash: z.string().min(1).max(512),
+  type: z.enum(["email", "recovery"]),
+});
+
 export const loginSchema = z.object({
+  captchaToken: captchaTokenSchema,
   email: z.string().trim().min(1, "Informe o e-mail para continuar.").email("Informe um e-mail válido."),
   password: z.string().min(1, "Informe a senha para continuar."),
 });
 
 export const criarContaSchema = z.object({
+  captchaToken: captchaTokenSchema,
   nome: z
     .string()
     .trim()
@@ -152,6 +162,7 @@ export const criarContaSchema = z.object({
 });
 
 export const esqueciSenhaSchema = z.object({
+  captchaToken: captchaTokenSchema,
   email: z.string().trim().min(1, "Informe o e-mail para continuar.").email("Informe um e-mail válido."),
 });
 

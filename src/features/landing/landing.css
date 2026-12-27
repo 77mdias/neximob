@@ -945,6 +945,11 @@
 .lp-legal section p {
   max-width: 38em;
 }
+.lp-legal section p a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* ---------- Telas largas ---------- */
 @media (min-width: 900px) {

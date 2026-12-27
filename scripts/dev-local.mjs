@@ -30,6 +30,8 @@ const env = {
   ...process.env,
   NEXT_PUBLIC_SUPABASE_URL: url,
   NEXT_PUBLIC_SUPABASE_ANON_KEY: anonKey,
+  // Vazia de propósito: a chave de produção do wrangler.jsonc não vale para 127.0.0.1.
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "",
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || "http://127.0.0.1:3000",
 };
 delete env.SUPABASE_SERVICE_ROLE_KEY;

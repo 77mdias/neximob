@@ -45,6 +45,8 @@ pnpm exec supabase login
 pnpm exec supabase link --project-ref fykfknqrhjoooeshutos
 ```
 
+O `link` guarda em `supabase/.temp` as versões do servidor de produção, e o `pnpm docker:up` pode parar de subir por causa delas. Se acontecer, apague `supabase/.temp/*-version` e `supabase/.temp/storage-migration`.
+
 ### 4. Banco e login
 
 Confira o que será aplicado e depois aplique:
@@ -86,7 +88,7 @@ Use `run`: `pnpm deploy` sozinho é outro comando do pnpm. Não pode haver `.env
 ### 7. Conferir
 
 - `https://neximob.wdias.tech` mostra a landing.
-- Criar conta, receber o e-mail em português, **abrir o link em outro aparelho** e cair nos primeiros passos.
+- Criar conta, receber o e-mail em português, **abrir o link em outro aparelho**, tocar em **Confirmar e entrar** e cair nos primeiros passos.
 - Entrar, cadastrar um cliente e ver a cobrança do mês.
 - Pedir nova senha e trocar.
 - Excluir a conta de teste.
@@ -96,11 +98,27 @@ Use `run`: `pnpm deploy` sozinho é outro comando do pnpm. Não pode haver `.env
 
 **A partir daqui o sistema manda e-mail de verdade para os clientes dos contadores.** Siga a [API](API.md), seção 6 (variáveis das funções, publicação, agendamento e avisos do Resend), com `NEXIMOB_EMAIL_REMETENTE` em `lembretes@mail.neximob.wdias.tech`. Os lembretes esperam o domínio próprio: um cliente marcando spam em `77mdevseven.tech` prejudicaria os outros sistemas que enviam por ele.
 
+## Ligar a proteção contra robôs
+
+O Turnstile confere se quem usa o cadastro, o login e a recuperação de senha é uma pessoa. **A ordem importa:** se o Supabase exigir a verificação antes de o site mostrá-la, ninguém consegue entrar.
+
+1. (Feito.) Na Cloudflare, em **Turnstile**, crie um widget no modo **Managed** para `neximob.wdias.tech`. Ele gera uma chave do site (pública) e uma chave secreta.
+2. A chave do site fica em `vars` no `wrangler.jsonc`, como `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Leve para a `main` e publique o site.
+3. Confira que a verificação aparece em `https://neximob.wdias.tech/entrar`.
+4. Só então, no Supabase, em Authentication > Attack Protection, ligue o CAPTCHA, escolha **Turnstile** e cole a chave **secreta**.
+5. Entre com uma conta, para confirmar.
+
+Se algo falhar, desligue o CAPTCHA no Supabase: o login volta na hora, sem publicar nada.
+
+Para ver a verificação no desenvolvimento, rode `NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA pnpm dev:local`. É uma chave de teste da Cloudflare, que sempre aprova.
+
 ## Próximas publicações
 
 Depois do merge na `main`, com o CI verde: primeiro as migrações (`supabase db push`), depois o que tiver mudado em login (`supabase config push`) e funções (`supabase functions deploy <nome>`), e por fim o app (`pnpm run deploy`).
 
 ## Voltar atrás
+
+**Se o CAPTCHA estiver ligado no Supabase, desligue-o antes:** uma versão antiga do site pode não mostrar a verificação, e ninguém entraria.
 
 ```bash
 pnpm exec wrangler rollback
@@ -117,9 +135,8 @@ select cron.unschedule('neximob-enviar-lembretes');
 
 ## Antes de abrir ao público
 
+- [ ] [Proteção contra robôs](#ligar-a-proteção-contra-robôs) ligada (ADR-0008).
 - [ ] Cloudflare Workers pago (o gratuito limita a 10 ms de processamento por pedido) e Supabase pago (o gratuito pausa projeto parado e não faz o backup diário da RNF-12).
 - [ ] Domínio de envio próprio, `mail.neximob.wdias.tech`, verificado no Resend com SPF, DKIM e DMARC (RNF-14).
-- [ ] Turnstile no cadastro, no login e na recuperação de senha (ADR-0008).
-- [ ] Página com botão para confirmar o e-mail. Hoje o link confirma ao ser aberto, e um antivírus de e-mail que visita links pode gastá-lo antes da pessoa.
 - [ ] Datas do calendário fiscal conferidas por um contador.
 - [ ] Projeto Supabase separado para testes. Até lá, as prévias de PR ficam sem banco.

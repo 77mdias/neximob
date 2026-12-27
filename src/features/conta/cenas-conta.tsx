@@ -109,14 +109,12 @@ export function CenaRecado({
   );
 }
 
-/** Confirmar e-mail: a mensagem chegando no celular, com o assunto real (supabase/config.toml). */
-export function CenaCelular() {
+/** Confirmar e-mail e confirmar acesso: a mensagem chegando no celular, com o assunto real (supabase/config.toml). */
+export function CenaCelular({ linhas, apoio }: { linhas: readonly [string, string]; apoio: string }) {
   return (
     <>
-      <Grito linhas={["Falta um toque", "no seu e-mail."]} />
-      <p className="tc-apoio tc-apoio-base">
-        Procure pelo assunto “Confirme o seu e-mail no Neximob” e olhe também a caixa de spam. O link vale por 1 hora.
-      </p>
+      <Grito linhas={linhas} />
+      <p className="tc-apoio tc-apoio-base">{apoio}</p>
       <Objeto nome="celular" nota="Confirme o seu e-mail no Neximob" />
     </>
   );

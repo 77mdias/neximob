@@ -16,7 +16,7 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "build": "vinext build",
-    "preview": "wrangler dev --port 8787 --var NEXT_PUBLIC_SITE_URL:http://127.0.0.1:8787",
+    "preview": "wrangler dev --port 8787 --var NEXT_PUBLIC_SITE_URL:http://127.0.0.1:8787 --var NEXT_PUBLIC_TURNSTILE_SITE_KEY:",
     "deploy": "vinext build && wrangler deploy",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
