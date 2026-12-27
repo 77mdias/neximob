@@ -325,7 +325,7 @@ Os preços mudam. Conferir na hora de contratar.
 | Item | Situação | Quando |
 |---|---|---|
 | Domínio do Neximob | App em `neximob.wdias.tech`. Falta autenticar `mail.neximob.wdias.tech`, de onde saem os e-mails (ADR-0007) | Antes de abrir o cadastro ao público e antes da F3 |
-| CAPTCHA no login e no cadastro | **(proposto)** Cloudflare Turnstile (ADR-0008) | Antes de abrir o cadastro ao público |
+| CAPTCHA no login e no cadastro | Cloudflare Turnstile (ADR-0008), pronto no código. Falta ligar em produção: [Publicação](./Publica%C3%A7%C3%A3o.md) | Antes de abrir o cadastro ao público |
 | Textos padrão da régua | O esquema usa textos iniciais. Revisar com o PMM e validar com um contador | F2 |
 | Datas do calendário padrão de 2026 | Datas de exemplo; conferir com um contador | Antes do uso com dados reais |
 | Local dos avisos dos provedores | E-mail: Edge Function `avisos-email`, implementada. WhatsApp e Pix: **(proposto)** também em Edge Functions | F4 |

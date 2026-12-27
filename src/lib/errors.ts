@@ -48,9 +48,17 @@ export function traduzirErroSupabase(
   }
 }
 
+const MENSAGEM_VERIFICACAO = "A verificação de segurança falhou ou expirou. Tente de novo.";
+
+/** Mensagem para quando o Supabase Auth recusa o Turnstile; nulo para os outros erros. */
+export function traduzirErroDeVerificacao(err: { message?: string } | null): string | null {
+  return /captcha/i.test(err?.message ?? "") ? MENSAGEM_VERIFICACAO : null;
+}
+
 export function traduzirErroLogin(err: unknown): string {
   if (err && typeof err === "object" && "message" in err) {
     const msg = String((err as { message?: unknown }).message ?? "");
+    if (/captcha/i.test(msg)) return MENSAGEM_VERIFICACAO;
     if (/email not confirmed/i.test(msg)) {
       return "Confirme seu e-mail pelo link enviado antes de entrar.";
     }

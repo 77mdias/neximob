@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  linkDeAcessoSchema,
   ajustarValorSchema,
   clienteFormSchema,
   criarContaSchema,
@@ -80,5 +81,13 @@ describe("validation", () => {
         texto: "Olá, {nome}.",
       }).success,
     ).toBe(true);
+  });
+
+  it("só aceita os tipos de link que os nossos e-mails enviam", () => {
+    expect(linkDeAcessoSchema.safeParse({ token_hash: "abc", type: "email" }).success).toBe(true);
+    expect(linkDeAcessoSchema.safeParse({ token_hash: "abc", type: "recovery" }).success).toBe(true);
+    expect(linkDeAcessoSchema.safeParse({ token_hash: "abc", type: "magiclink" }).success).toBe(false);
+    expect(linkDeAcessoSchema.safeParse({ token_hash: "", type: "email" }).success).toBe(false);
+    expect(linkDeAcessoSchema.safeParse({ token_hash: ["a", "b"], type: "email" }).success).toBe(false);
   });
 });
