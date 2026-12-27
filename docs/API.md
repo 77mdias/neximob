@@ -205,6 +205,7 @@ As mensagens (`message`) das funções já vêm em português.
 | Edge Function `enviar-lembretes` | Envia a fila pelo Resend | Supabase Cron, a cada 5 minutos, das 9h às 20h |
 | Edge Function `alerta-rotina` | Alerta por e-mail se a rotina falhar | Supabase Cron, 9h30 |
 | Edge Function `avisos-email` | Recebe os avisos do Resend (entregue, devolvido, spam, falhou) | Resend |
+| Edge Function `boas-vindas` | Envia o e-mail de boas-vindas | Servidor do app, com a sessão de quem acabou de confirmar o e-mail |
 | Funções `rotina_*` | Fila, mensagem do envio, resultado, avisos, saúde | Só as Edge Functions (`service_role`) |
 
 **Configuração por ambiente**
@@ -213,6 +214,19 @@ As mensagens (`message`) das funções já vêm em português.
 3. Criar os dois segredos no Vault e rodar [`supabase/setup/agendar_rotina.sql`](../supabase/setup/agendar_rotina.sql).
 4. No Resend, cadastrar o aviso (webhook) para `https://<projeto>.supabase.co/functions/v1/avisos-email`, com os eventos `email.delivered`, `email.bounced`, `email.complained` e `email.failed`. Copiar o segredo de assinatura para `RESEND_WEBHOOK_SECRET`.
 5. No Supabase Auth, configurar o SMTP do Resend e as URLs de retorno do app (confirmação e nova senha).
+
+**E-mails.** A aparência e os textos ficam em [`supabase/functions/_shared/modelos.ts`](../supabase/functions/_shared/modelos.ts):
+
+| E-mail | Quando sai | Por onde |
+|---|---|---|
+| Confirme o seu e-mail | Cadastro e reenvio | Supabase Auth |
+| Crie uma nova senha | Esqueci minha senha | Supabase Auth |
+| A sua senha foi alterada | Depois de trocar a senha | Supabase Auth |
+| Boas-vindas | Depois de confirmar o e-mail | `boas-vindas` |
+| Lembrete de honorário | Régua do contador, para o cliente dele | `enviar-lembretes` |
+| Alerta da rotina | Falha na rotina diária, para a equipe | `alerta-rotina` |
+
+Os três do Supabase Auth são arquivos gerados: mudou o código, rode `pnpm emails:gerar`. Para ver todos com dados de exemplo, `pnpm emails:gerar --previas PASTA`.
 
 ---
 

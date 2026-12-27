@@ -247,7 +247,7 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
-# Neximob: modelos em português (ADR-0008). O link leva o token direto ao /auth/callback do app, e não o
+# Neximob: modelos em português (ADR-0008), gerados por `pnpm emails:gerar`: não editar o HTML à mão. O link leva o token direto ao /auth/callback do app, e não o
 # {{ .ConfirmationURL }} padrão, que só funciona no mesmo navegador em que a conta foi criada (PKCE).
 [auth.email.template.confirmation]
 subject = "Confirme o seu e-mail no Neximob"
@@ -257,11 +257,10 @@ content_path = "./supabase/templates/confirmacao.html"
 subject = "Crie uma nova senha no Neximob"
 content_path = "./supabase/templates/recuperacao.html"
 
-# Uncomment to customize notification email template
-# [auth.email.notification.password_changed]
-# enabled = true
-# subject = "Your password has been changed"
-# content_path = "./supabase/templates/password_changed_notification.html"
+[auth.email.notification.password_changed]
+enabled = true
+subject = "A sua senha do Neximob foi alterada"
+content_path = "./supabase/templates/senha-alterada.html"
 
 [auth.sms]
 # Allow/disallow new user signups via SMS to your project.
@@ -439,6 +438,9 @@ verify_jwt = false
 
 # Chamada pelo app com a sessão do contador.
 [functions.excluir-conta]
+verify_jwt = true
+
+[functions.boas-vindas]
 verify_jwt = true
 
 # Produção: valores que trocam os locais no `supabase config push` (docs/Publicação.md).

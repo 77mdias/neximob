@@ -2,6 +2,7 @@
 // testado com o banco e o Resend simulados.
 
 import { type EmailParaEnviar, montarRemetente, type ResultadoEnvio } from "./email.ts";
+import { emailLembrete } from "./modelos.ts";
 
 export interface RespostaRpc {
   data: unknown;
@@ -96,12 +97,20 @@ export async function processarFila(deps: DependenciasDaFila): Promise<Contagem>
         continue;
       }
 
+      const assunto = mensagem.assunto ?? "Lembrete de honorário";
+      const texto = mensagem.texto ?? "";
       const resultado = await deps.enviarEmail({
         de: montarRemetente(mensagem.contador_nome, deps.enderecoRemetente),
         para: mensagem.destinatario_email,
         responderPara: mensagem.contador_email,
-        assunto: mensagem.assunto ?? "Lembrete de honorário",
-        texto: mensagem.texto ?? "",
+        assunto,
+        texto,
+        html: emailLembrete({
+          contador: mensagem.contador_nome,
+          assunto,
+          texto,
+          aceitaResposta: Boolean(mensagem.contador_email),
+        }),
         chaveIdempotencia: `envio-${envioId}`,
       });
 

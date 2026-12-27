@@ -28,7 +28,7 @@ Arquivos oficiais da identidade visual do **Neximob**, redesenhados geometricame
 | `logo-transparent-dark.png` | PNG (`1024×841`) | Transparente | Materiais externos sobre fundo escuro (`#1D2326`) |
 | `logo-square-transparent.png` | PNG (`512×512`) | Transparente | Avatar de perfil, redes sociais e integrações quadradas (tema claro) |
 | `logo-square-transparent-dark.png` | PNG (`512×512`) | Transparente | Avatar quadrado sobre fundo escuro |
-| `logo-email.png` | PNG (`320×65`, retina `@2x`) | Transparente | Cabeçalho dos e-mails da régua de cobrança (renderizar em `width="160"`; Gmail bloqueia SVG) |
+| `logo-email.png` | PNG (`480×99`, `@3x`) | Areia `#DDDCC5` sólido | Cabeçalho dos e-mails (renderizar em `width="160"`; Gmail bloqueia SVG). O fundo sólido mantém o nome legível quando o aplicativo de e-mail escurece a tela |
 
 ### Favicons, PWA e compartilhamento (`public/`)
 

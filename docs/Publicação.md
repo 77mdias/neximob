@@ -12,7 +12,7 @@ Este roteiro publica em **modo de validação**: planos gratuitos, poucos contad
 | Senha do banco | Gerenciador de senhas | **Sim** |
 | `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`, da publicação automática | Ambiente `producao` do GitHub, que só a `main` pode usar | **Sim** |
 | Chave do Resend para o login | Painel do Supabase, em Authentication > SMTP | **Sim** |
-| Chave do Resend para os lembretes, segredo do Cron e segredo dos avisos | Segredos das Edge Functions | **Sim** |
+| Chave do Resend para as funções (boas-vindas e lembretes), segredo do Cron e segredo dos avisos | Segredos das Edge Functions | **Sim** |
 
 Segredo nunca entra no repositório, no `wrangler.jsonc` nem no chat.
 
@@ -70,13 +70,20 @@ pnpm exec supabase config diff
 pnpm exec supabase config push
 ```
 
-### 5. Exclusão de conta
+### 5. Exclusão de conta e boas-vindas
 
 ```bash
-pnpm exec supabase functions deploy excluir-conta
+pnpm exec supabase functions deploy excluir-conta boas-vindas
 ```
 
-As outras três funções são da rotina de lembretes. Elas ficam para depois que cadastro e painel estiverem conferidos: veja [Ligar os lembretes](#ligar-os-lembretes).
+O e-mail de boas-vindas sai pela API do Resend e precisa de dois segredos, cadastrados no painel do Supabase, em **Edge Functions > Secrets**:
+
+- `RESEND_API_KEY`: chave do Resend só para as funções, separada da do login, com permissão só de envio e restrita a `neximob.wdias.tech`.
+- `NEXIMOB_EMAIL_REMETENTE`: `neximob@neximob.wdias.tech`.
+
+Sem eles, a pessoa entra normalmente e só o e-mail de boas-vindas não sai. Cadastrar os dois não liga os lembretes.
+
+As outras funções são da rotina de lembretes. Elas ficam para depois que cadastro e painel estiverem conferidos: veja [Ligar os lembretes](#ligar-os-lembretes).
 
 ### 6. App
 
@@ -91,13 +98,14 @@ Use `run`: `pnpm deploy` sozinho é outro comando do pnpm. Não pode haver `.env
 - `https://neximob.wdias.tech` mostra a landing.
 - Criar conta, receber o e-mail em português, **abrir o link em outro aparelho**, tocar em **Confirmar e entrar** e cair nos primeiros passos.
 - Entrar, cadastrar um cliente e ver a cobrança do mês.
-- Pedir nova senha e trocar.
+- Receber o e-mail de boas-vindas logo depois de confirmar.
+- Pedir nova senha, trocar e receber o aviso de senha alterada.
 - Excluir a conta de teste.
 - Nos logs do Worker, procurar `Exceeded CPU Limit`: o plano gratuito permite 10 ms por pedido.
 
 ## Ligar os lembretes
 
-**A partir daqui o sistema manda e-mail de verdade para os clientes dos contadores.** Siga a [API](API.md), seção 6 (variáveis das funções, publicação, agendamento e avisos do Resend), com `NEXIMOB_EMAIL_REMETENTE` em `lembretes@neximob.wdias.tech`. Use uma chave do Resend só para os lembretes, separada da do login (ADR-0007).
+**A partir daqui o sistema manda e-mail de verdade para os clientes dos contadores.** Siga a [API](API.md), seção 6 (variáveis das funções, publicação, agendamento e avisos do Resend), com a chave do Resend e o remetente que as boas-vindas já usam.
 
 ## Ligar a proteção contra robôs
 

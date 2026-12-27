@@ -12,16 +12,6 @@ export function escaparHtml(texto: string): string {
     .replaceAll("'", "&#39;");
 }
 
-/** Converte o texto da mensagem em HTML simples: parágrafos e quebras de linha. */
-export function textoParaHtml(texto: string): string {
-  const paragrafos = texto
-    .trim()
-    .split(/\n{2,}/)
-    .map((p) => `<p>${escaparHtml(p).replaceAll("\n", "<br>")}</p>`)
-    .join("\n");
-  return `<!doctype html><html lang="pt-BR"><body style="font-family: Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #1f2937;">\n${paragrafos}\n</body></html>`;
-}
-
 /**
  * Remetente com o nome do contador, no domínio da plataforma:
  * "Maria Contabilidade via Neximob" <lembretes@...>
@@ -48,6 +38,7 @@ export interface EmailParaEnviar {
   responderPara?: string | null;
   assunto: string;
   texto: string;
+  html: string;
   chaveIdempotencia: string;
 }
 
@@ -75,7 +66,7 @@ export async function enviarPeloResend(
         ...(email.responderPara ? { reply_to: email.responderPara } : {}),
         subject: email.assunto,
         text: email.texto,
-        html: textoParaHtml(email.texto),
+        html: email.html,
       }),
     });
   } catch (erro) {

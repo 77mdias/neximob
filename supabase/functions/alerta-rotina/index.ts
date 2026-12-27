@@ -4,6 +4,7 @@
 
 import { autorizadoPeloCron, json, variavel } from "../_shared/seguranca.ts";
 import { enviarPeloResend, montarRemetente } from "../_shared/email.ts";
+import { emailAlerta } from "../_shared/modelos.ts";
 import { clienteAdmin } from "../_shared/supabase.ts";
 
 Deno.serve(async (req) => {
@@ -26,8 +27,7 @@ Deno.serve(async (req) => {
     apiKey: variavel("RESEND_API_KEY"),
     de: montarRemetente(null, variavel("NEXIMOB_EMAIL_REMETENTE")),
     para: variavel("NEXIMOB_EMAIL_ALERTA"),
-    assunto: `Neximob: problema na rotina de lembretes (${hoje})`,
-    texto: `A verificação das 9h30 encontrou:\n\n${problemas.map((p) => `- ${p}`).join("\n")}`,
+    ...emailAlerta(problemas, hoje),
     chaveIdempotencia: `alerta-rotina-${hoje}`,
   });
 
