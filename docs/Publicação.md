@@ -28,10 +28,10 @@ Crie o projeto `neximob` na região **South America (São Paulo)** e guarde a se
 
 O e-mail embutido do Supabase é só para teste. Sem este passo, quem cria conta não recebe a confirmação.
 
-1. Na validação, os e-mails saem de `neximob@77mdevseven.tech`, domínio já verificado no Resend. O domínio próprio, `mail.neximob.wdias.tech`, fica para antes de abrir ao público.
+1. (Feito.) No Resend, cadastre o domínio `neximob.wdias.tech`, na região de São Paulo, e espere ficar **Verified**. É o mesmo endereço do site: os registros ficam em `send.` e `resend._domainkey.`, então um não atrapalha o outro.
 2. Confira que o rastreamento de abertura e de clique está desligado nesse domínio (RNF-14).
 3. Crie uma chave só do Neximob, com permissão só de envio e restrita a esse domínio.
-4. No Supabase, em Authentication > SMTP, preencha: servidor `smtp.resend.com`, porta `465`, usuário `resend`, a chave como senha, remetente `neximob@77mdevseven.tech` e nome `Neximob`.
+4. No Supabase, em Authentication > SMTP, preencha: servidor `smtp.resend.com`, porta `465`, usuário `resend`, a chave como senha, remetente `neximob@neximob.wdias.tech` e nome `Neximob`.
 5. Em Authentication > Rate Limits, suba o limite de e-mails para 30 por hora.
 
 ### 3. Ligar o repositório ao projeto
@@ -97,7 +97,7 @@ Use `run`: `pnpm deploy` sozinho é outro comando do pnpm. Não pode haver `.env
 
 ## Ligar os lembretes
 
-**A partir daqui o sistema manda e-mail de verdade para os clientes dos contadores.** Siga a [API](API.md), seção 6 (variáveis das funções, publicação, agendamento e avisos do Resend), com `NEXIMOB_EMAIL_REMETENTE` em `lembretes@mail.neximob.wdias.tech`. Os lembretes esperam o domínio próprio: um cliente marcando spam em `77mdevseven.tech` prejudicaria os outros sistemas que enviam por ele.
+**A partir daqui o sistema manda e-mail de verdade para os clientes dos contadores.** Siga a [API](API.md), seção 6 (variáveis das funções, publicação, agendamento e avisos do Resend), com `NEXIMOB_EMAIL_REMETENTE` em `lembretes@neximob.wdias.tech`. Use uma chave do Resend só para os lembretes, separada da do login (ADR-0007).
 
 ## Ligar a proteção contra robôs
 
@@ -160,8 +160,8 @@ select cron.unschedule('neximob-enviar-lembretes');
 
 ## Antes de abrir ao público
 
-- [ ] [Proteção contra robôs](#ligar-a-proteção-contra-robôs) ligada (ADR-0008).
+- [x] [Proteção contra robôs](#ligar-a-proteção-contra-robôs) ligada (ADR-0008).
 - [ ] Cloudflare Workers pago (o gratuito limita a 10 ms de processamento por pedido) e Supabase pago (o gratuito pausa projeto parado e não faz o backup diário da RNF-12).
-- [ ] Domínio de envio próprio, `mail.neximob.wdias.tech`, verificado no Resend com SPF, DKIM e DMARC (RNF-14).
+- [x] Domínio de envio próprio, `neximob.wdias.tech`, verificado no Resend com SPF, DKIM e DMARC (RNF-14).
 - [ ] Datas do calendário fiscal conferidas por um contador.
 - [ ] Projeto Supabase separado para testes. Até lá, as prévias de PR ficam sem banco.

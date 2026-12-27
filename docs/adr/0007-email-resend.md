@@ -21,7 +21,7 @@
 |---|---|
 | E-mails de login | O Supabase Auth usa o **SMTP do Resend**. **(proposto)** Modelos de e-mail em português, configurados no Supabase |
 | Lembretes de cobrança | A Edge Function de envio (ADR-0005) chama a **API do Resend**, com o id do envio no cabeçalho `Idempotency-Key`. O Resend guarda essa chave por 24 horas; depois disso, quem garante que não há duplicata é a chave única da tabela `envios` |
-| Domínio de envio | **(proposto)** Um subdomínio próprio só para envio (por exemplo, `mail.` + o domínio do produto), autenticado com SPF, DKIM e DMARC (RNF-14). O DMARC começa em modo de monitoramento e passa a bloquear depois que os envios estiverem estáveis |
+| Domínio de envio | `neximob.wdias.tech`, o mesmo endereço do site, autenticado com SPF, DKIM e DMARC (RNF-14). O DMARC começa em modo de monitoramento e passa a bloquear depois que os envios estiverem estáveis |
 | Remetente e resposta | O e-mail sai do domínio da plataforma, com o **nome do contador** no remetente, e a **resposta (Reply-To) vai para o e-mail do contador**. Usar o e-mail do próprio contador como remetente faria a mensagem falhar na autenticação (DMARC) e cair no spam |
 | Avisos do Resend | **(proposto)** Recebidos por uma Edge Function do Supabase, que confere a assinatura de cada aviso, ignora avisos repetidos e atualiza o envio: entregue → `entregue`; devolvido → `falhou`; marcado como spam → `falhou` |
 | E-mail com problema | **(proposto)** Devolução definitiva ou marcação como spam deixa o e-mail do cliente marcado. Ele para de receber lembretes automáticos até o contador corrigir o endereço (RN-24) |
@@ -56,7 +56,7 @@ Os registros técnicos (logs) não trazem o texto dos e-mails, só ids e situaç
 - Clientes com e-mail problemático param de receber, o que protege a reputação do domínio para todos os contadores.
 
 **Negativas e cuidados**
-- **O domínio do Neximob ainda precisa ser registrado e autenticado** (PRD, seção 12.2) antes de abrir o cadastro ao público e antes da F3.
+- O site e os e-mails usam o mesmo domínio (decidido em 2026-12-27, no lugar de um subdomínio `mail.`): o endereço fica curto e igual ao do site, mas a reputação do envio não fica separada da do site.
 - O plano gratuito do Resend tem limite mensal de envios. Para dimensionar o plano pago, a conta é simples: cada cliente recebe até 4 lembretes por mês. Por exemplo, 100 contadores com 50 clientes dão até 20 mil lembretes por mês, mais os e-mails de login. Conferir os preços na hora de contratar.
 - Domínio novo começa sem reputação. **(proposto)** Começar com poucos contadores na validação ajuda a aquecer o domínio.
 - Dependência de mais um fornecedor. A chamada ao Resend fica isolada na Edge Function de envio, o que facilita uma troca futura (por exemplo, para o Amazon SES).
