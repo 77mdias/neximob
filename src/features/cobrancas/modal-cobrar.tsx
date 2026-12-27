@@ -167,7 +167,7 @@ function ConteudoModalCobrar({
             <textarea
               id="mensagem-manual-texto"
               readOnly
-              rows={5}
+              rows={9}
               value={dados.texto}
               className="mt-1.5 w-full rounded-[6px] border border-[var(--nx-border)] bg-[var(--nx-surface-subtle)] px-3 py-2 text-[14px] leading-relaxed text-[var(--nx-text)]"
             />

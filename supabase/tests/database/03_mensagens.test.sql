@@ -73,7 +73,7 @@ update public.cobrancas set extra = 50, motivo_extra = 'Declaração'
 select is(
   (select texto from public.montar_mensagem('e1000000-0000-0000-0000-000000000001', '2030-03-01', 'passo',
      (select id from public.regua where dias = -3))),
-  E'Olá, Maria! Passando para lembrar que o honorário de março, no valor de R$ 300,00, vence em 10/03. Para pagar por Pix, use a chave pix@example.com. Obrigado!\n\nTambém estão em aberto: dezembro de 2029 (R$ 300,00), janeiro (R$ 300,00) e fevereiro (R$ 350,00). Total em aberto: R$ 1.250,00.',
+  E'Olá, Maria! Tudo bem?\n\nPassando para lembrar, com antecedência, que o honorário de março, no valor de R$ 300,00, vence em 10/03.\n\nPara pagar por Pix, use a chave pix@example.com. Depois, se puder, me envie o comprovante, e eu já deixo o seu mês em dia por aqui.\n\nSe tiver qualquer dúvida sobre o valor ou a data, é só me chamar. Agradeço a confiança no meu trabalho!\n\nTambém estão em aberto: dezembro de 2029 (R$ 300,00), janeiro (R$ 300,00) e fevereiro (R$ 350,00). Total em aberto: R$ 1.250,00.',
   'mensagem do passo traz o mês e as pendências, com o total em aberto'
 );
 select is(
@@ -104,7 +104,7 @@ update public.cobrancas set pago_em = '2030-03-08', forma = 'pix'
 -- 19 e 20
 select is(
   (select texto from public.montar_mensagem('e1000000-0000-0000-0000-000000000001', '2030-03-01', 'pendencia')),
-  E'Olá, Maria! Passando para lembrar que há honorários em aberto, listados logo abaixo. Para pagar por Pix, use a chave pix@example.com. Se já pagou, pode me enviar o comprovante?\n\nEm aberto: dezembro de 2029 (R$ 300,00), janeiro (R$ 300,00) e fevereiro (R$ 350,00). Total: R$ 950,00.',
+  E'Olá, Maria! Tudo bem?\n\nAo conferir os seus honorários, vi que ainda há honorário em aberto de mês anterior. O detalhe e o total estão no fim desta mensagem.\n\nPara pagar por Pix, use a chave pix@example.com. Se você já pagou, me envie o comprovante, por favor, para eu dar baixa.\n\nSe tiver qualquer dúvida sobre os valores, é só me chamar.\n\nEm aberto: dezembro de 2029 (R$ 300,00), janeiro (R$ 300,00) e fevereiro (R$ 350,00). Total: R$ 950,00.',
   'mensagem de pendência usa o texto de pendência e lista os meses em aberto'
 );
 select is(

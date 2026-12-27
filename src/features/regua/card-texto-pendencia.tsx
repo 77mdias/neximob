@@ -114,7 +114,7 @@ export function CardTextoPendencia({
         <textarea
           ref={textareaRef}
           id="texto-pendencia-acumulada"
-          rows={3}
+          rows={9}
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           maxLength={2000}

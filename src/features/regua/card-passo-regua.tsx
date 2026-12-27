@@ -130,7 +130,7 @@ export function CardPassoRegua({
         <textarea
           ref={textareaRef}
           id={`regua-texto-${passo.id}`}
-          rows={3}
+          rows={9}
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           maxLength={2000}
