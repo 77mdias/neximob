@@ -10,32 +10,41 @@ import {
   reenviarConfirmacaoAction,
   solicitarRecuperacaoAction,
 } from "@/server/actions/auth";
+import { AGUARDE_VERIFICACAO, useTurnstile } from "./turnstile";
 
 export function FormEntrar({
   contaExcluida = false,
   linkInvalido = false,
+  siteKey,
 }: {
   contaExcluida?: boolean;
   linkInvalido?: boolean;
+  siteKey: string | null;
 }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [erro, setErro] = useState<string | null>(
     linkInvalido
-      ? "O link de confirmação expirou ou já foi usado. Entre ou solicite um novo."
+      ? "O link expirou ou já foi usado. Entre ou peça um novo."
       : null,
   );
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [pending, startTransition] = useTransition();
+  const turnstile = useTurnstile(siteKey);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErro(null);
     setFieldErrors({});
+    if (turnstile.pendente) {
+      setErro(AGUARDE_VERIFICACAO);
+      return;
+    }
     startTransition(async () => {
-      const res = await entrarAction({ email, password });
+      const res = await entrarAction({ email, password, captchaToken: turnstile.token });
       if (res && !res.ok) {
+        turnstile.renovar();
         setErro(res.error);
         setFieldErrors(res.fieldErrors ?? {});
       }
@@ -130,6 +139,8 @@ export function FormEntrar({
           ) : null}
         </div>
 
+        {turnstile.campo}
+
         {erro && Object.keys(fieldErrors).length === 0 ? (
           <p
             role="alert"
@@ -158,7 +169,7 @@ export function FormEntrar({
   );
 }
 
-export function FormCriarConta() {
+export function FormCriarConta({ siteKey }: { siteKey: string | null }) {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -167,19 +178,26 @@ export function FormCriarConta() {
   const [erro, setErro] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [pending, startTransition] = useTransition();
+  const turnstile = useTurnstile(siteKey);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErro(null);
     setFieldErrors({});
+    if (turnstile.pendente) {
+      setErro(AGUARDE_VERIFICACAO);
+      return;
+    }
     startTransition(async () => {
       const res = await criarContaAction({
         nome,
         email,
         password,
         aceitouTermos,
+        captchaToken: turnstile.token,
       });
       if (res && !res.ok) {
+        turnstile.renovar();
         setErro(res.error);
         setFieldErrors(res.fieldErrors ?? {});
       }
@@ -316,6 +334,8 @@ export function FormCriarConta() {
           ) : null}
         </div>
 
+        {turnstile.campo}
+
         {erro && Object.keys(fieldErrors).length === 0 ? (
           <p
             role="alert"
@@ -344,16 +364,22 @@ export function FormCriarConta() {
   );
 }
 
-export function PainelConfirmarEmail({ email }: { email: string }) {
+export function PainelConfirmarEmail({ email, siteKey }: { email: string; siteKey: string | null }) {
   const [reenviado, setReenviado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const turnstile = useTurnstile(email ? siteKey : null);
 
   function handleReenviar() {
     if (!email) return;
     setErro(null);
+    if (turnstile.pendente) {
+      setErro(AGUARDE_VERIFICACAO);
+      return;
+    }
     startTransition(async () => {
-      const res = await reenviarConfirmacaoAction(email);
+      const res = await reenviarConfirmacaoAction(email, turnstile.token);
+      turnstile.renovar();
       if (!res.ok) {
         setErro(res.error);
         return;
@@ -397,6 +423,8 @@ export function PainelConfirmarEmail({ email }: { email: string }) {
         </p>
       ) : null}
 
+      {turnstile.campo}
+
       <div className="flex flex-col gap-2 pt-2">
         {email ? (
           <button
@@ -420,20 +448,26 @@ export function PainelConfirmarEmail({ email }: { email: string }) {
   );
 }
 
-export function FormEsqueciSenha() {
+export function FormEsqueciSenha({ siteKey }: { siteKey: string | null }) {
   const [email, setEmail] = useState("");
   const [enviado, setEnviado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [pending, startTransition] = useTransition();
+  const turnstile = useTurnstile(siteKey);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErro(null);
     setFieldErrors({});
+    if (turnstile.pendente) {
+      setErro(AGUARDE_VERIFICACAO);
+      return;
+    }
     startTransition(async () => {
-      const res = await solicitarRecuperacaoAction({ email });
+      const res = await solicitarRecuperacaoAction({ email, captchaToken: turnstile.token });
       if (!res.ok) {
+        turnstile.renovar();
         setErro(res.error);
         setFieldErrors(res.fieldErrors ?? {});
         return;
@@ -487,6 +521,8 @@ export function FormEsqueciSenha() {
               </p>
             ) : null}
           </div>
+
+          {turnstile.campo}
 
           {erro && Object.keys(fieldErrors).length === 0 ? (
             <p className="text-[13px] text-[var(--nx-status-overdue-fg)]" role="alert">

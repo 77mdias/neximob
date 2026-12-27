@@ -29,3 +29,8 @@ export function getPublicSupabaseEnv(): PublicSupabaseEnv {
 
   return { url, anonKey, siteUrl };
 }
+
+/** Chave pública do Turnstile. Sem ela, os formulários de acesso não mostram a verificação. */
+export function getTurnstileSiteKey(): string | null {
+  return process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || null;
+}

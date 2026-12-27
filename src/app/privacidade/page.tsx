@@ -61,6 +61,25 @@ export default function PrivacidadePage() {
             em formato JSON ou solicitar a exclusão definitiva de toda a base associada ao seu
             usuário.
           </p>
+          <h2 className="pt-2 text-[18px] font-semibold text-[var(--nx-text)]">
+            4. Proteção contra robôs
+          </h2>
+          <p>
+            No cadastro, no login, na recuperação de senha e no reenvio da confirmação, usamos o
+            Turnstile, da Cloudflare, para diferenciar pessoas de robôs. Ele analisa dados técnicos
+            do navegador e da conexão, como o endereço IP. Nós recebemos só o resultado, para liberar
+            ou recusar o acesso. A Cloudflare também usa esses dados para melhorar a detecção de
+            robôs, conforme a{" "}
+            <a
+              href="https://www.cloudflare.com/privacypolicy/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-[var(--nx-accent)] underline"
+            >
+              política de privacidade dela
+            </a>
+            .
+          </p>
         </section>
       </main>
     </div>

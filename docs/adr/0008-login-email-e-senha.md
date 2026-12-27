@@ -18,9 +18,9 @@
 3. **Recuperação de acesso por e-mail:** "Esqueci minha senha" envia um link, e o link abre uma tela para criar uma senha nova.
 4. **Troca de senha exige login recente** (`secure_password_change = true`).
 5. **Senha com no mínimo 8 caracteres** (`minimum_password_length = 8`), sem regras obrigatórias de composição (maiúsculas, símbolos). Tamanho protege mais do que regras de composição, e regras demais levam a senhas previsíveis.
-6. **E-mails de autenticação em português**, com os modelos configurados no Supabase.
+6. **E-mails de autenticação em português**, com os modelos configurados no Supabase. O link abre a página `/confirmar-acesso`, e só o botão dela gasta o token: antivírus de e-mail abrem links sozinhos, e o link vale uma vez.
 7. **(proposto)** Proteção contra senhas vazadas do Supabase, quando disponível no plano contratado.
-8. **(proposto)** CAPTCHA da Cloudflare (Turnstile), que o Supabase Auth suporta, no cadastro, no login e na recuperação. Ele evita cadastros automáticos, que gastariam e-mails e prejudicariam a reputação do domínio.
+8. CAPTCHA da Cloudflare (Turnstile), que o Supabase Auth suporta, no cadastro, no login, na recuperação e no reenvio da confirmação. Quem confere o token é o Supabase; sem a chave do site no ambiente, os formulários não mostram a verificação. Ele evita cadastros automáticos, que gastariam e-mails e prejudicariam a reputação do domínio.
 9. **(proposto)** Mensagens que não revelam quais e-mails têm conta: "e-mail ou senha incorretos" no login e "se o e-mail estiver cadastrado, enviaremos um link" na recuperação.
 10. A sessão fica em cookies, pela biblioteca `@supabase/ssr`, como descrito na [Arquitetura](../Arquitetura.md), seção 3.1.
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MENSAGEM_SESSAO_EXPIRADA, traduzirErroLogin, traduzirErroSupabase } from "@/lib/errors";
+import { MENSAGEM_SESSAO_EXPIRADA, traduzirErroDeVerificacao, traduzirErroLogin, traduzirErroSupabase } from "@/lib/errors";
 
 describe("errors", () => {
   it("traduz códigos do PostgreSQL/PostgREST para português", () => {
@@ -20,5 +20,13 @@ describe("errors", () => {
     expect(traduzirErroLogin({ message: "Email rate limit exceeded" })).toContain(
       "Muitas tentativas",
     );
+  });
+
+  it("avisa quando o Supabase recusa a verificação contra robôs", () => {
+    const recusa = { message: "captcha protection: request disallowed (timeout-or-duplicate)" };
+    expect(traduzirErroLogin(recusa)).toContain("verificação de segurança");
+    expect(traduzirErroDeVerificacao(recusa)).toContain("verificação de segurança");
+    expect(traduzirErroDeVerificacao({ message: "User not found" })).toBeNull();
+    expect(traduzirErroDeVerificacao(null)).toBeNull();
   });
 });
