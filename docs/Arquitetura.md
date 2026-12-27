@@ -282,15 +282,15 @@ O app Next.js vive na raiz do repositório, empacotado para a Cloudflare Workers
 flowchart LR
     PR["Pull request"] --> CI["Verificações<br/>tipos, lint, testes do app<br/>supabase test db"]
     CI --> M["Merge na main"]
-    M --> T["Ambiente de testes<br/>migrações + Worker"]
-    T --> P["Produção<br/>manual, depois de conferir"]
+    M --> P["Produção<br/>Worker, automático"]
+    M -. "Supabase mudou" .-> S["Migrações, login e funções<br/>manual, antes do Worker"]
+    S --> P
 ```
 
 - **Implementado** em [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), a cada pull request e a cada push na `main`: o banco sobe no Supabase local (`supabase db start`), recebe as migrações e roda `supabase test db`; as Edge Functions passam por `deno check` e `deno test`. Quando o app Next.js existir, entram também a verificação de tipos, o lint e os testes do app.
 - O passo a passo da produção está em [Publicação](./Publica%C3%A7%C3%A3o.md).
-- **(proposto)** O ambiente de testes e a publicação automática.
-- Depois do merge: as migrações são aplicadas no projeto de testes (`supabase db push`) e o Worker de testes é publicado.
-- Produção: publicação manual, primeiro as migrações e depois o Worker.
+- **Implementado** no mesmo arquivo: depois do merge na `main`, com as verificações verdes, o Worker é publicado em produção. Se o Supabase mudou, a publicação para até que migrações, login e funções sejam aplicados à mão.
+- **(proposto)** O ambiente de testes: as migrações aplicadas num projeto de testes (`supabase db push`) e um Worker de testes, antes da produção.
 - Os tipos TypeScript do banco são gerados pela CLI (`supabase gen types`) a cada migração (ADR-0006).
 
 ---
