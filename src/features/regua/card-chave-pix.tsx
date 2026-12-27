@@ -53,7 +53,7 @@ export function CardChavePix({
           <KeyRound className="h-4 w-4" aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
-          <h2 className="text-[15px] font-semibold text-[var(--nx-text)]">
+          <h2 className="font-display text-[20px] leading-[1.1] font-bold tracking-[-0.02em] text-[var(--nx-text)] md:text-[24px]">
             Sua chave Pix para recebimentos
           </h2>
           <p className="mt-0.5 text-[13px] text-[var(--nx-text-body)]">

@@ -106,7 +106,7 @@ export function ResponsiveDialog({
       >
         <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="m-0 text-[16px] font-semibold text-text md:text-[18px]">
+            <h2 id={titleId} className="m-0 font-display text-[21px] leading-[1.1] font-bold tracking-[-0.025em] text-text md:text-[26px]">
               {title}
             </h2>
             {subtitle ? <p className="mt-0.5 text-[12.5px] text-text-muted">{subtitle}</p> : null}

@@ -1,7 +1,8 @@
 "use client";
 
-import { Plus, Users } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useMemo } from "react";
+import { EstadoVazio } from "@/features/painel/estado-vazio";
 import {
   contarFiltrosCobrancas,
   FILTROS_COBRANCA,
@@ -65,25 +66,20 @@ export function AbaCobrancas({
 
   if (qtdClientesAtivos === 0 && cobrancas.length === 0) {
     return (
-      <div className="rounded-[8px] border border-dashed border-[var(--nx-border-strong)] bg-[var(--nx-surface-subtle)] p-8 text-center">
-        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[var(--nx-surface-brand)] text-[var(--nx-text)]">
-          <Users className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h2 className="mt-4 font-serif text-[22px] font-medium text-[var(--nx-text)]">
-          Nenhum cliente cadastrado ainda.
-        </h2>
-        <p className="mx-auto mt-2 max-w-[440px] text-[14px] leading-relaxed text-[var(--nx-text-body)]">
-          Cadastre o primeiro cliente para acompanhar honorários, lembretes e guias do mês.
-        </p>
+      <EstadoVazio
+        titulo="Nenhum cliente cadastrado ainda."
+        texto="Cadastre o primeiro cliente para acompanhar honorários, lembretes e guias do mês."
+        objeto="caderno"
+      >
         <button
           type="button"
           onClick={onNovoCliente}
-          className="mt-5 inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-[6px] border-[1.5px] border-[var(--nx-accent-border)] bg-[var(--nx-accent-btn-bg)] px-4 text-[14px] font-semibold text-[var(--nx-accent-fg)] transition hover:bg-[var(--nx-accent-hover)]"
+          className="mt-7 inline-flex min-h-[54px] cursor-pointer items-center gap-2 rounded-[6px] border-[1.5px] border-[var(--nx-accent-border)] bg-[var(--nx-accent-btn-bg)] px-7 text-[17px] font-semibold text-[var(--nx-accent-fg)] transition hover:bg-[var(--nx-accent-hover)]"
         >
-          <Plus className="h-4 w-4" aria-hidden="true" />
+          <Plus className="h-5 w-5" aria-hidden="true" />
           <span>Novo cliente</span>
         </button>
-      </div>
+      </EstadoVazio>
     );
   }
 

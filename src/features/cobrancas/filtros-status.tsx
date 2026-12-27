@@ -34,9 +34,9 @@ export function FiltrosStatus({
               type="button"
               aria-pressed={ativo}
               onClick={() => onMudarFiltro(item.key)}
-              className={`inline-flex min-h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[12.5px] transition ${
+              className={`inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] transition ${
                 ativo
-                  ? "border-[var(--nx-accent)] bg-[var(--nx-accent-tint)] font-semibold text-[var(--nx-accent)]"
+                  ? "border-[var(--nx-accent-border)] bg-[var(--nx-accent-btn-bg)] font-semibold text-[var(--nx-accent-fg)]"
                   : "border-[var(--nx-border)] bg-[var(--nx-bg)] font-medium text-[var(--nx-text-body)] hover:border-[var(--nx-border-strong)] hover:bg-[var(--nx-surface-subtle)]"
               }`}
             >
@@ -44,7 +44,7 @@ export function FiltrosStatus({
               <span
                 className={`rounded-full px-1.5 py-0.2 text-[11px] tabular-nums ${
                   ativo
-                    ? "bg-[var(--nx-bg)]/80 text-[var(--nx-accent)]"
+                    ? "bg-white/20 text-[var(--nx-accent-fg)]"
                     : "bg-[var(--nx-surface-muted)] text-[var(--nx-text-muted)]"
                 }`}
               >
