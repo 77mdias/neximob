@@ -4,6 +4,7 @@
 - **Data:** 27/11/2026
 - **Autor:** Principal Systems Architect
 - **Requisitos:** RF-01 a RF-45, RNF-01 a RNF-03, RNF-05 a RNF-08, RNF-10, RNF-13, RNF-16, DV-01 a DV-11
+- **Atualização (26/12/2026):** a Newsreader saiu e a Bricolage Grotesque, já usada na landing, é a fonte de títulos de todas as telas. Continuam 2 arquivos `.woff2`; os dois têm preload. Detalhes no [Design System](../Design%20System.md)
 - **Atualiza:** [ADR-0006](./0006-hospedagem-cloudflare-supabase-sao-paulo.md) (substitui o adaptador OpenNext pelo `vinext`)
 
 ## Contexto

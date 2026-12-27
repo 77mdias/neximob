@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Versão** | 1.0 |
+| **Versão** | 1.1 (26/12/2026: telas fora da landing passam a seguir o visual dela) |
 | **Data** | 27/11/2026 |
 | **Autor** | Staff UX/UI Product Designer |
 | **Histórias cobertas** | DV-11 (entregue), DV-01 (tokens fechados), DV-10 (contrato A11y), DV-03 (selos claro/escuro), especificação de DV-02, DV-04, DV-05, DV-06 e DV-07 |
@@ -17,7 +17,7 @@ Esta especificação parte diretamente do [Mapa de fluxo](./Mapa%20de%20fluxo.md
 
 | Decisão | Definição fechada | Justificativa |
 |---|---|---|
-| **Par tipográfico** | **Newsreader** (serifa variável, pesos 300–500) + **Inter** (sans variável, pesos 400–600) | 2 famílias e apenas **2 arquivos `.woff2` variáveis** (bem abaixo do limite de 4 arquivos da DV-01), `font-display: swap`, zero peso sintetizado e `tabular-nums` nativo excelente no Inter para valores em `R$`. |
+| **Par tipográfico** | **Bricolage Grotesque** (variável, pesos 200–800) nos títulos e números grandes + **Inter** (variável, pesos 400–600) no resto | A mesma dupla da landing em todas as telas, em **2 arquivos `.woff2` variáveis** (limite da DV-01), com `font-display: swap` e zero peso sintetizado. Substitui a Newsreader desde 26/12/2026: com ela, login e painel pareciam de outro site. |
 | **Fundo do tema claro** | `#FFFFFF` (puro e plano) | Mantém a calma editorial do Pairio, preserva o contraste `5,46:1` do Oliva (`#6A6A61`) em metadados e reserva o **Areia (`#DDDCC5` / `#F4F3EB`)** para destacar o bloco do **Resumo do mês**. |
 | **Vinho no tema escuro** | Botão primário em `#611427` com texto `#FFFFFF` (`12,82:1`) + borda `1,5px` `#DF7A91` (`5,55:1` sobre `#1D2326`). Links, aba ativa, barra de `%` e foco em `#DF7A91` (`5,55:1` sobre `#1D2326` e `4,95:1` sobre `#252C30`). | Preserva o botão Vinho da marca nos dois temas, cumpre WCAG 1.4.11 (`≥ 3:1` no limite do controle) e entrega leitura AA em todos os elementos interativos no tema escuro. |
 | **Vinho da logo no tema escuro** | `#C64865` (`3,42:1` sobre `#1D2326`), com Grafite substituído por Areia (`#DDDCC5`, `11,45:1`) | Cumpre DV-11 (`≥ 3:1`) sem deixar a logo com aparência rosa pastel. |
@@ -95,16 +95,16 @@ Para eliminar qualquer confusão entre o acento da marca (**Vinho `#611427`**) e
 
 | Papel | Família | Desktop | Mobile | Peso | Line-height | Tracking | Uso |
 |---|---|---|---|---|---|---|---|
-| `month-title` | Newsreader | `32 px` | `26 px` | `400` | `1.15` | `-0.02em` | Título do mês em dois tempos: *"Novembro de 2026"* (`--nx-text`) + complemento *"faltam R$ 3.200,00 de 18 clientes"* (`Inter 15 px`, `--nx-text-muted`) |
-| `kpi-value` | Newsreader | `28 px` | `22 px` | `500` | `1.1` | `-0.02em` | Os 4 valores grandes do Resumo do mês (sempre com `tabular-nums`) |
-| `section-title` | Inter | `18 px` | `16 px` | `600` | `1.35` | `-0.01em` | Títulos de modal, seções de Obrigações e Régua |
+| `month-title` | Bricolage | até `84 px` | `38 px` | `800` | `0.92` | `-0.045em` | Título do mês em dois tempos: *"Novembro de 2026"* (`--nx-text`) + complemento *"faltam R$ 3.200,00 de 18 clientes"* (`Inter`, `--nx-text-body`: sobre a Areia o Oliva reprova) |
+| `kpi-value` | Bricolage | `32 px` (Recebido: até `56 px`) | `21 px` | `700` | `1` | `-0.03em` | Os 4 valores grandes do Resumo do mês (sempre com `tabular-nums`) |
+| `section-title` | Bricolage | `24 px` | `20 px` | `700` | `1.1` | `-0.02em` | Títulos de modal, seções de Obrigações e Régua |
 | `ui-body` | Inter | `14 px` | `14 px` | `400 / 500` | `1.45` | `0` | Linhas da tabela, nome do cliente, prévia da mensagem, inputs (`16 px` no mobile para impedir zoom automático do iOS!) |
 | `ui-money` | Inter | `14 px` | `15 px` | `600` | `1.4` | `0` | Valores em tabela/cartão (`R$ 1.234,56`, `tabular-nums`, alinhado à direita na tabela) |
 | `ui-label` | Inter | `12 px` | `12 px` | `600` | `1.35` | `0.02em` | Rótulos dos cards KPI, cabeçalhos da tabela, badges de status |
 | `ui-caption` | Inter | `12 px` | `12 px` | `400` | `1.4` | `0` | Próximo lembrete, competência da obrigação, textos de ajuda |
 
 ### 4.2 Grid, espaço e elevação
-- **Base:** `4 px`. Contêiner principal: `max-w-[1152px] mx-auto px-4 md:px-8 lg:px-12`.
+- **Base:** `4 px`. Contêiner principal: `max-w-[1360px] mx-auto px-4 md:px-8 lg:px-12`. O topo e o resumo do mês ficam numa faixa de Areia de ponta a ponta.
 - **Ritmo vertical do app:** `24 px` entre blocos principais (`header` → resumo → abas → lista).
 - **Superfícies planas:** borda `1px solid var(--nx-border)` sem sombra em cards e tabelas. Sombra (`--nx-shadow-popover` / `--nx-shadow-modal`) **exclusivamente** em modais, drawers, menus suspensos e toasts.
 - **Motion:** transições curtas (`150 ms` hover/foco/toggle, `220 ms` abertura de modal/drawer e barra de progresso). Zero animação ociosa rodando em repouso. Em `prefers-reduced-motion: reduce`, apenas opacidade (`150 ms`).
@@ -114,14 +114,14 @@ Para eliminar qualquer confusão entre o acento da marca (**Vinho `#611427`**) e
 ## 5. Especificação de Telas, Componentes e Microcopy
 
 ### 5.1 Topo e Resumo do Mês (DV-02)
-- **Header fixo (`56 px` mobile / `64 px` desktop):** `bg-bg/92 backdrop-blur-md border-b border-border`.
+- **Header fixo (`56 px` mobile / `72 px` desktop):** Areia (`--nx-surface-brand`) sem borda, contínuo com a faixa do resumo.
   - Esquerda: `logo-horizontal.svg` (claro) / `logo-horizontal-dark.svg` (escuro). Em `< 480 px`, apenas `logo-mark*.svg` (`28 px` altura) para liberar espaço ao seletor de mês.
   - Centro/Esquerda: Seletor de mês (`<` **Novembro de 2026** `>`) com `aria-label="Mês anterior"` e `"Próximo mês"`. Quando fora do mês corrente, exibe pílula secundária `Voltar ao mês atual`.
   - Direita: Botão primário `+ Novo cliente` (desktop `md+`) + menu da conta (ícone avatar com iniciais, abre popover com `Meus dados e chave Pix`, seletor `Tema: Sistema / Claro / Escuro`, `Exportar dados`, `Sair`).
   - **Mobile (`< 768 px`):** o botão `+ Novo cliente` fica fixo na barra inferior (`bottom-4 inset-x-4`, altura `48 px`, `shadow-popover`), ao alcance do polegar, respeitando `env(safe-area-inset-bottom)`.
-- **Resumo do mês (4 cards em `--nx-surface`):**
-  - Desktop (`1440 px` / `lg+`): `grid-cols-4 gap-4`. Mobile (`390 px`): `grid-cols-2 gap-3` (os 4 cards cabem sem rolagem lateral!).
-  - **Card 1 — Recebido:** valor em `R$`, legenda `{X}% do mês` e barra de progresso horizontal `4 px` (trilha `--nx-border`, preenchimento `--nx-accent`).
+- **Resumo do mês (4 cards sobre `--nx-surface-brand`: Recebido em Vinho e mais largo, os outros em `--nx-bg`):**
+  - Desktop (`1440 px` / `lg+`): `grid-cols-[1.75fr_1fr_1fr_1fr] gap-2`. Mobile (`390 px`): `grid-cols-2 gap-2` (os 4 cards cabem sem rolagem lateral!).
+  - **Card 1 — Recebido:** valor em `R$`, legenda `{X}% do mês` e barra de progresso horizontal de `12 px` (`8 px` no mobile; trilha branca a 20%, preenchimento Areia).
   - **Card 2 — A receber:** valor em `R$`, legenda `{N} em aberto`.
   - **Card 3 — Em atraso:** contagem de clientes em `--nx-status-overdue-fg` quando `> 0` (e `--nx-text` quando `0`), legenda `{R$ total}` ou `Nenhum em atraso`. Clicável para ativar diretamente o filtro `Em atraso`.
   - **Card 4 — Guias a fazer:** `{restantes} de {total}` no mês, legenda `Ver obrigações`. Clicável para ir à aba `Obrigações`.
@@ -172,7 +172,11 @@ Para eliminar qualquer confusão entre o acento da marca (**Vinho `#611427`**) e
   - Sessão expirada: banner/redirecionamento para login com aviso: *"Sua sessão expirou. Entre novamente — o que você já salvou está seguro."*
 
 ### 5.5 Login e Primeiro Acesso (DV-07)
-- Cartão centralizado (`max-w-[420px]`) sobre `--nx-surface` (claro) ou `--nx-bg` (escuro), encabeçado por `logo-horizontal*.svg`.
+- **Moldura (`TelaConta`):** de um lado a **cena**, com as peças da landing (cor cheia, título enorme, objetos da mesa); do outro a **ficha** do formulário. No celular a cena vira a faixa do alto. A cena tem cor fixa, como a landing; a ficha segue o tema claro ou escuro.
+- **Cor da cena:** Vinho em entrar, Areia em criar conta e no passo 1, Oliva escuro em esqueci a senha, Amarelo enquanto falta algo (confirmar e-mail, primeiro cliente) e Verde quando se resolve.
+- **Cena de criar conta e do passo 1:** o lembrete que o cliente recebe, escrito na hora com o nome e a chave Pix digitados. Remetente, assunto e texto precisam ser os do envio real.
+- **Campos:** `58 px` de altura, fundo `--nx-surface`, linha de base de `2 px` e rótulo sempre visível.
+- **Termos, Privacidade, 404 e erro** usam a mesma linguagem (`PaginaLegal` e `TelaAviso`).
 - **Cadastro:** E-mail, Senha (com botão mostrar/ocultar e indicação clara de requisito), checkbox **desmarcado por padrão** (RF-43): *"Li e aceito os Termos de Uso e a Política de Privacidade."* (botão `Criar conta` valida e mostra erro inline se desmarcado).
 - **Onboarding (2 passos curtos após confirmar e-mail):**
   1. Nome do contador/escritório + Chave Pix (com link `Configurar depois`).
@@ -195,5 +199,5 @@ Checklist obrigatório para QA e SWE antes de concluir qualquer tela:
 
 ## 7. Hand-off
 
-- **Principal Systems Architect (concluído em 27/11/2026):** definido em [ADR-0009](./adr/0009-arquitetura-frontend-nextjs-vinext-tailwind-fontes.md) e no [Plano de Engenharia Frontend](./Plano%20de%20Engenharia%20Frontend.md): `neximob-theme.css` vive em `src/app/neximob-theme.css` (fonte única do Tailwind v4), `Inter` e `Newsreader` são servidas como 2 arquivos `.woff2` variáveis self-hosted em `public/fonts/` pelo Cloudflare Workers Static Assets (0 ms de CPU, zero CDN externa), e o runtime na Cloudflare usa `vinext`.
+- **Principal Systems Architect (concluído em 27/11/2026):** definido em [ADR-0009](./adr/0009-arquitetura-frontend-nextjs-vinext-tailwind-fontes.md) e no [Plano de Engenharia Frontend](./Plano%20de%20Engenharia%20Frontend.md): `neximob-theme.css` vive em `src/app/neximob-theme.css` (fonte única do Tailwind v4), `Inter` e `Bricolage Grotesque` são servidas como 2 arquivos `.woff2` variáveis self-hosted em `public/fonts/` pelo Cloudflare Workers Static Assets (0 ms de CPU, zero CDN externa), e o runtime na Cloudflare usa `vinext`.
 - **Senior Software Engineer (SWE):** executar `FE-01` a `FE-10` do [Plano de Engenharia Frontend](./Plano%20de%20Engenharia%20Frontend.md), incorporando `public/` (favicons, manifesto, OG, `public/brand/` e `public/fonts/`) e implementando na ordem `DV-11` → `DV-01` → `DV-10` → `DV-03` → `DV-02` → `DV-04` → `DV-05` → `DV-07` → `DV-06`.

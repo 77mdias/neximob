@@ -115,7 +115,7 @@ sequenceDiagram
 ### 3.4 Frontend: tema, fontes e ativos na borda (ADR-0009)
 
 - **Tokens Tailwind CSS v4:** arquivo único em `src/app/neximob-theme.css`, com suporte automático a `prefers-color-scheme` e escolha manual (`Sistema · Claro · Escuro`) aplicada antes da primeira pintura por script síncrono no `<head>`.
-- **Fontes self-hosted (0 ms de CPU no Worker):** apenas 2 arquivos `.woff2` variáveis (`Inter` e `Newsreader`) em `public/fonts/`, servidos pelo Workers Static Assets no mesmo domínio HTTP/3 com `font-display: swap`, `font-synthesis: none` e zero chamada à CDN do Google (LGPD).
+- **Fontes self-hosted (0 ms de CPU no Worker):** apenas 2 arquivos `.woff2` variáveis (`Inter` e `Bricolage Grotesque`) em `public/fonts/`, servidos pelo Workers Static Assets no mesmo domínio HTTP/3 com `font-display: swap`, `font-synthesis: none` e zero chamada à CDN do Google (LGPD).
 - **Ícones e marca:** todos os favicons, ícones PWA, manifesto, OG e SVGs claro/escuro vivem em `public/` e `public/brand/` (sem arquivos `icon.*` em `src/app/`). O detalhamento completo e o plano de tarefas (`FE-01` a `FE-10`) estão no [Plano de Engenharia Frontend](./Plano%20de%20Engenharia%20Frontend.md).
 
 ### 3.2 Rotina diária

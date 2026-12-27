@@ -22,7 +22,7 @@ Este documento fecha o desenho de engenharia de sistemas (ADS) do frontend do Ne
 | Estilização | `tailwindcss`, `@tailwindcss/postcss`, `postcss` | `4.3.5` | Tokens CSS semânticos em arquivo único (`src/app/neximob-theme.css`) |
 | Banco e Autenticação | `@supabase/supabase-js`, `@supabase/ssr`, `server-only` | `2.119.2`, `0.12.7`, `0.0.1` | Acesso HTTPS com sessão do contador em cookies e RLS no Postgres ([ADR-0004](./adr/0004-isolamento-por-contador-rls.md), [ADR-0008](./adr/0008-login-email-e-senha.md)) |
 | Validação e Ícones | `zod`, `lucide-react` | `4.6.7`, `1.66.0` | Validação nas fronteiras de entrada e ícones vetoriais acessíveis (`14px` em selos, `stroke-width: 2`) |
-| Fontes variáveis (origem) | `@fontsource-variable/inter`, `@fontsource-variable/newsreader` (`devDependencies`) | `5.3.0`, `5.3.0` | Extração reprodutível dos **2 únicos arquivos `.woff2`** servidos em `public/fonts/` |
+| Fontes variáveis (origem) | `@fontsource-variable/inter`, `@fontsource-variable/bricolage-grotesque` (`devDependencies`) | `5.3.0`, `5.3.2` | Extração reprodutível dos **2 únicos arquivos `.woff2`** servidos em `public/fonts/` |
 | Qualidade e Testes | `typescript`, `eslint`, `eslint-config-next`, `vitest` | `5.9.3`, `9.39.5`, `16.4.3`, `5.1.0` | Typecheck estrito (`strict: true`, sem `any`), lint e testes unitários rápidos sem rede |
 
 > **Trava obrigatória de ambiente local (`pnpm-workspace.yaml`):** antes de rodar qualquer `pnpm install` ou `pnpm add`, DEVE existir `/home/jeandias/projects/neximob/pnpm-workspace.yaml` com `packages: ["."]` e `allowBuilds: { esbuild: true, workerd: true }`. Sem esse arquivo, o `pnpm` enxerga o `~/pnpm-workspace.yaml` global da máquina e altera `~/node_modules` fora do projeto.
@@ -37,9 +37,9 @@ Regra central: **um módulo ou renderiza interface, ou acessa o Supabase no serv
 neximob/
 ├── public/
 │   ├── _headers                      # Cache imutável de /fonts/* e cabeçalhos de segurança na borda
-│   ├── fonts/                        # EXATOS 2 arquivos .woff2 variáveis (Inter + Newsreader)
+│   ├── fonts/                        # EXATOS 2 arquivos .woff2 variáveis (Inter + Bricolage Grotesque)
 │   │   ├── inter-latin-wght-normal.woff2
-│   │   └── newsreader-latin-wght-normal.woff2
+│   │   └── bricolage-grotesque-latin-wght-normal.woff2
 │   ├── brand/                        # SVGs e PNGs oficiais (DV-11, já entregues)
 │   └── favicon.ico, icon.svg, apple-touch-icon.png, icon-*.png, site.webmanifest, og-image.png
 ├── src/
@@ -122,8 +122,8 @@ neximob/
    ```
 3. **Alternância da logo sem flash (`BrandLogo`):** renderizar os pares `public/brand/logo-horizontal.svg` + `logo-horizontal-dark.svg` (ou `logo-mark*.svg` abaixo de `480 px`) alternados por classes CSS `.nx-only-light` / `.nx-only-dark` definidas em `globals.css` sobre `:root[data-theme="dark"]` e `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }`.
 4. **Fontes self-hosted (`src/app/fonts.css` + `public/fonts/`):**
-   - Copiar `inter-latin-wght-normal.woff2` e `newsreader-latin-wght-normal.woff2` para `public/fonts/`.
-   - Definir `@font-face` para `"Inter Variable"` (`font-weight: 400 600; font-display: swap`) e `"Newsreader Variable"` (`font-weight: 300 500; font-display: swap`), `--font-inter: "Inter Variable"`, `--font-newsreader: "Newsreader Variable"` em `:root` e `font-synthesis: none` em `html`.
+   - Copiar `inter-latin-wght-normal.woff2` e `bricolage-grotesque-latin-wght-normal.woff2` para `public/fonts/`.
+   - Definir `@font-face` para `"Inter Variable"` (`font-weight: 400 600; font-display: swap`) e `"Bricolage Grotesque Variable"` (`font-weight: 200 800; font-display: swap`), `--font-inter: "Inter Variable"`, `--font-bricolage: "Bricolage Grotesque Variable"` em `:root` e `font-synthesis: none` em `html`.
    - Preload no `<head>` somente para `/fonts/inter-latin-wght-normal.woff2` (`as="font" type="font/woff2" crossOrigin="anonymous"`).
 
 ### 3.2 Contrato de Sessão, `proxy.ts` e Aceite de Termos (`RF-40` a `RF-45`, `ADR-0008`)
@@ -197,7 +197,7 @@ A ordem respeita estritamente as dependências técnicas e a sequência definida
 ### `FE-02` · Tokens Tailwind v4, Fontes Self-Hosted (`.woff2`) e Kit de Marca (`DV-11` + `DV-01`)
 - **Escopo:** Ligar o sistema visual aprovado em arquivo único de tema e servir as 2 fontes variáveis estáticas.
 - **Entregáveis:**
-  - Copiar `inter-latin-wght-normal.woff2` e `newsreader-latin-wght-normal.woff2` para `public/fonts/` + criar `public/_headers`;
+  - Copiar `inter-latin-wght-normal.woff2` e `bricolage-grotesque-latin-wght-normal.woff2` para `public/fonts/` + criar `public/_headers`;
   - Mover `docs/neximob-theme.css` para `src/app/neximob-theme.css` (adicionando `--nx-input-bg` e `--nx-header-bg` nos dois temas e em `@theme inline`) e atualizar a referência em `docs/Design System.md`;
   - Criar `src/app/fonts.css`, `src/app/globals.css`, `src/components/ui/brand-logo.tsx` (troca claro/escuro por CSS puro), `src/features/conta/theme-store.ts` (`Sistema · Claro · Escuro` via `useSyncExternalStore`) e `src/app/layout.tsx` (metadados completos apontando para `public/`, `viewportFit: "cover"`, script anti-flash e preload da fonte Inter — **sem** criar `icon.*` em `src/app/`).
 - **Critério de conclusão:** Apenas 2 arquivos `.woff2` em `public/fonts/`, zero chamada a `fonts.googleapis.com`, zero flash de tema.
@@ -225,7 +225,7 @@ A ordem respeita estritamente as dependências técnicas e a sequência definida
 - **Entregáveis:**
   - `StatusCobrancaBadge` (`Pago`, `Vence dia X`, `Vence hoje`, `Atrasado há N dia(s)`) sempre com ícone `14×14` + texto + pílula pastel com borda nos dois temas (separando claramente o vermelho vivo de atraso do botão sólido Vinho);
   - `TopBar` fixa (`56 px` mobile / `64 px` desktop, `backdrop-blur`), seletor `< Mês de AAAA >` + pílula `Voltar ao mês atual`, botão `+ Novo cliente` no topo (`md+`) e barra fixa inferior no polegar (`< 768 px`, `48 px` altura + `safe-area-inset-bottom`);
-  - Título do mês em `Newsreader` + complemento em `Inter` (*"faltam R$ X de N clientes"* ou *"tudo em dia neste mês"*);
+  - Título do mês em `Bricolage Grotesque` + complemento em `Inter` (*"faltam R$ X de N clientes"* ou *"tudo em dia neste mês"*);
   - `ResumoMesStrip` contínua em `--nx-surface` (`grid-cols-4` em `lg+`, `grid-cols-2` em `390 px` sem rolagem lateral): `Recebido` (com barra `4 px`), `A receber` (+ linha de meses anteriores se `> 0`), `Em atraso` (clicável → filtra `Em atraso`) e `Guias a fazer` (clicável → abre aba `Obrigações`).
 
 ### `FE-06` · Lista de Cobranças Responsiva e Baixa Otimista (`DV-04`)
