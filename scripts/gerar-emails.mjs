@@ -38,7 +38,7 @@ if (i > 0) {
       contador: "Souza Contabilidade",
       assunto: "Lembrete: honorário de dezembro",
       texto:
-        "Olá, Cida! Passando para lembrar que o honorário de dezembro, no valor de R$ 350,00, vence em 10/12. Para pagar por Pix, use a chave pix@example.com. Obrigado!\n\nTambém está em aberto: novembro (R$ 350,00). Total em aberto: R$ 700,00.",
+        "Olá, Cida! Tudo bem?\n\nPassando para lembrar, com antecedência, que o honorário de dezembro, no valor de R$ 350,00, vence em 10/12.\n\nPara pagar por Pix, use a chave pix@example.com. Depois, se puder, me envie o comprovante, e eu já deixo o seu mês em dia por aqui.\n\nSe tiver qualquer dúvida sobre o valor ou a data, é só me chamar. Agradeço a confiança no meu trabalho!\n\nTambém está em aberto: novembro (R$ 350,00). Total em aberto: R$ 700,00.",
       aceitaResposta: true,
     }),
     "alerta-interno.html": emailAlerta(["O planejamento de hoje não rodou."], "27/12/2026").html,

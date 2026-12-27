@@ -161,6 +161,7 @@ O esquema está em [`supabase/migrations/`](../supabase/migrations), aplicado em
 | `20261112120100_lembretes.sql` | Cálculo dos lembretes de cada dia e do próximo lembrete (RF-15, SRS seção 4.3) |
 | `20261112120200_consultas_da_tela.sql` | Resumo, cobranças, obrigações, pagamento, envio manual, termos e exportação |
 | `20261112120300_rotina_diaria.sql` | Planejamento da rotina, fila de envio, resultados, avisos do e-mail e saúde (ADR-0005) |
+| `20261227120000_textos_dos_lembretes.sql` | Textos padrão dos lembretes mais cordiais (RF-31); atualiza quem nunca editou os seus |
 
 **Decisões de desenho**
 
@@ -327,7 +328,7 @@ Os preços mudam. Conferir na hora de contratar.
 |---|---|---|
 | Domínio do Neximob | App e e-mails em `neximob.wdias.tech`, autenticado no Resend (ADR-0007) | Resolvido em 2026-12-27 |
 | CAPTCHA no login e no cadastro | Cloudflare Turnstile (ADR-0008), ligado em produção: [Publicação](./Publica%C3%A7%C3%A3o.md) | Resolvido em 2026-12-27 |
-| Textos padrão da régua | O esquema usa textos iniciais. Revisar com o PMM e validar com um contador | F2 |
+| Textos padrão da régua | Reescritos em 27/12/2026, mais cordiais. Falta validar com um contador | F2 |
 | Datas do calendário padrão de 2026 | Datas de exemplo; conferir com um contador | Antes do uso com dados reais |
 | Local dos avisos dos provedores | E-mail: Edge Function `avisos-email`, implementada. WhatsApp e Pix: **(proposto)** também em Edge Functions | F4 |
 | WhatsApp (Q-16) e Pix (Q-17, Q-18) | Em aberto | Antes da F4 |
