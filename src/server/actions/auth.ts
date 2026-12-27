@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { traduzirErroDeVerificacao, traduzirErroLogin } from "@/lib/errors";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import {
@@ -144,14 +145,32 @@ export async function solicitarRecuperacaoAction(input: {
   return ok(undefined);
 }
 
+/** Depois da resposta: se o e-mail falhar, a pessoa entra do mesmo jeito. */
+async function enviarBoasVindas(token: string): Promise<void> {
+  const { url, anonKey } = getPublicSupabaseEnv();
+  try {
+    const resposta = await fetch(`${url}/functions/v1/boas-vindas`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, apikey: anonKey },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!resposta.ok) console.error(`boas-vindas: HTTP ${resposta.status}`);
+  } catch (erro) {
+    console.error(`boas-vindas: ${erro instanceof Error ? erro.name : "falha de rede"}`);
+  }
+}
+
 /** Botão de /confirmar-acesso. O destino sai do tipo do link, nunca de um parâmetro. */
 export async function confirmarAcessoAction(formData: FormData): Promise<void> {
   const link = linkDeAcessoSchema.safeParse(Object.fromEntries(formData));
   if (!link.success) redirect("/entrar?erro=link_invalido");
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.verifyOtp(link.data);
+  const { data, error } = await supabase.auth.verifyOtp(link.data);
   if (error) redirect("/entrar?erro=link_invalido");
+
+  const token = data.session?.access_token;
+  if (link.data.type === "email" && token) after(() => enviarBoasVindas(token));
 
   revalidatePath("/", "layout");
   redirect(link.data.type === "recovery" ? "/nova-senha" : "/primeiros-passos");

@@ -73,6 +73,7 @@ Deno.test("envia, cancela e trata falhas de cada envio do lote", async () => {
   assert.equal(emails[0].chaveIdempotencia, "envio-a");
   assert.equal(emails[0].de, '"Escritório Exemplo via Neximob" <lembretes@mail.ex.com>');
   assert.equal(emails[0].responderPara, "contador@example.com");
+  assert.match(emails[0].html, /a pedido de Escritório Exemplo/);
 
   const registroDoA = banco.chamadas.find(
     (c) => c.funcao === "rotina_registrar_resultado" && c.argumentos?.p_envio_id === "a",

@@ -53,7 +53,7 @@ flowchart LR
         API["API do banco<br/>com RLS"]
         DB[("Postgres<br/>tabelas, regras e funções")]
         CRON["Cron<br/>9h e a cada poucos minutos"]
-        EF["Edge Functions<br/>enviar-lembretes, avisos-email<br/>alerta-rotina, excluir-conta"]
+        EF["Edge Functions<br/>enviar-lembretes, avisos-email<br/>alerta-rotina, excluir-conta<br/>boas-vindas"]
     end
 
     RES["Resend<br/>e-mail"]
@@ -83,6 +83,7 @@ flowchart LR
 | **Edge Function `avisos-email`** | Supabase | Receber os avisos do Resend (entregue, devolvido, spam, falhou), conferir a assinatura e atualizar o envio e a situação do e-mail | 0007 |
 | **Edge Function `alerta-rotina`** | Supabase | Às 9h30, conferir se a rotina rodou e mandar alerta por e-mail se não | 0005 |
 | **Edge Function `excluir-conta`** | Supabase | Excluir a conta do contador logado, com todos os dados (RF-44) | 0004 |
+| **Edge Function `boas-vindas`** | Supabase | Enviar as boas-vindas quando a pessoa confirma o e-mail. Só escreve para o e-mail da própria sessão, uma vez | 0007 |
 | **Resend** | Externo | Entregar os e-mails de login e os lembretes | 0007 |
 
 ---

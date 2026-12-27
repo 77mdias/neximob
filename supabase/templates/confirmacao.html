@@ -2,22 +2,53 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Confirme o seu e-mail</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light only" />
+    <title>Obrigado por se cadastrar</title>
+    <style>
+      @media (max-width: 480px) {
+        .margem { padding-left: 24px !important; padding-right: 24px !important; }
+        .titulo { font-size: 28px !important; }
+      }
+    </style>
   </head>
-  <body style="margin: 0; padding: 24px 12px; background: #f2f1e8; color: #1d2326; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  <body style="margin: 0; padding: 0; background: #f2f1e8;">
+    <div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">Que bom ter você aqui. Falta só confirmar o seu e-mail para começar.</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f2f1e8">
       <tr>
-        <td align="center">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 520px; background: #ffffff; border-radius: 8px;">
+        <td align="center" style="padding: 32px 12px;">
+          <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 560px;">
             <tr>
-              <td style="padding: 32px;">
-                <img src="{{ .SiteURL }}/brand/logo-email.png" alt="Neximob" height="36" style="display: block; height: 36px; width: auto; border: 0;" />
-                <h1 style="margin: 28px 0 12px; font-size: 22px; line-height: 1.3;">Confirme o seu e-mail</h1>
-                <p style="margin: 0 0 24px;">Falta um passo para usar o Neximob: confirmar que este e-mail é seu.</p>
-                <a href="{{ .SiteURL }}/auth/callback?next=/primeiros-passos&amp;type=email&amp;token_hash={{ .TokenHash }}" style="display: inline-block; padding: 14px 24px; background: #611427; border-radius: 6px; color: #ffffff; font-weight: bold; text-decoration: none;">Confirmar e-mail</a>
-                <p style="margin: 24px 0 0; font-size: 14px; color: #4a4e4b;">Se o botão não abrir, copie este endereço no navegador:<br /><span style="word-break: break-all;">{{ .SiteURL }}/auth/callback?next=/primeiros-passos&amp;type=email&amp;token_hash={{ .TokenHash }}</span></p>
-                <p style="margin: 24px 0 0; font-size: 14px; color: #4a4e4b;">O link vale por 1 hora e só funciona uma vez. Se você não criou uma conta no Neximob, ignore esta mensagem.</p>
+              <td class="margem" bgcolor="#dddcc5" align="left" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: 32px 40px 36px; border-radius: 12px 12px 0 0;">
+                <img src="{{ .SiteURL }}/brand/logo-email.png" width="160" height="33" alt="Neximob" style="display: block; width: 160px; height: auto; border: 0; font-size: 20px; font-weight: bold; color: #1d2326;" />
+                <h1 class="titulo" style="margin: 36px 0 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #1d2326;">Obrigado por se cadastrar</h1>
+              </td>
+            </tr>
+            <tr>
+              <td class="margem" bgcolor="#ffffff" align="left" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: 32px 40px 36px; border-radius: 0 0 12px 12px; font-size: 16px; line-height: 1.6; color: #1d2326;">
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Olá!</p>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Que bom ter você no Neximob. Obrigado por criar a sua conta e por nos deixar fazer parte da rotina do seu escritório.</p>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Sabemos como o mês de um contador é corrido. O Neximob existe para aliviar uma parte dele: saber quem já pagou o honorário, cobrar quem esqueceu sem se desgastar e não deixar nenhum prazo fiscal passar.</p>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Antes de começar, precisamos confirmar que este e-mail é mesmo seu. É com ele que você entra na conta e recupera a senha, então este passo protege você e os dados dos seus clientes.</p>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 28px 0;">
+                  <tr>
+                    <td bgcolor="#611427" style="border-radius: 6px; mso-padding-alt: 16px 30px;">
+                      <a href="{{ .SiteURL }}/auth/callback?next=/primeiros-passos&amp;type=email&amp;token_hash={{ .TokenHash }}" style="display: inline-block; padding: 16px 30px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.2; font-weight: bold; color: #ffffff; text-decoration: none; border-radius: 6px;">Confirmar e-mail</a>
+                    </td>
+                  </tr>
+                </table>
+                <h2 style="margin: 32px 0 10px; font-size: 19px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; color: #1d2326;">O que vem depois</h2>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Vamos acompanhar você nos primeiros passos: colocar o nome do escritório, a sua chave Pix e o primeiro cliente. São poucos campos, e o mês dele já aparece montado na tela.</p>
+                <h2 style="margin: 32px 0 10px; font-size: 19px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; color: #1d2326;">Sobre este link</h2>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Ele vale por 1 hora e só funciona uma vez. Se o prazo passar, toque em <strong>Reenviar o e-mail</strong> na tela em que você terminou o cadastro.</p>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Não foi você quem criou esta conta? Pode ignorar esta mensagem. Sem a confirmação, a conta não é ativada.</p>
+                <p style="margin: 32px 0 0;">Até já,<br /><strong>Equipe Neximob</strong></p>
+                <p style="margin: 24px 0 0; padding-top: 20px; border-top: 1px solid #e2e0d2; font-size: 14px; line-height: 1.55; color: #4a4e4b;">O botão não abriu? Copie este endereço no navegador:<br /><a href="{{ .SiteURL }}/auth/callback?next=/primeiros-passos&amp;type=email&amp;token_hash={{ .TokenHash }}" style="color: #611427; word-break: break-all;">{{ .SiteURL }}/auth/callback?next=/primeiros-passos&amp;type=email&amp;token_hash={{ .TokenHash }}</a></p>
+              </td>
+            </tr>
+            <tr>
+              <td class="margem" align="left" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: 24px 40px 0; font-size: 13px; line-height: 1.55; color: #5a5d56; overflow-wrap: anywhere;">
+                Mensagem automática sobre a sua conta no Neximob, o sistema de honorários e prazos para contadores.<br /><a href="{{ .SiteURL }}" style="color: #611427;">Abrir o Neximob</a>
               </td>
             </tr>
           </table>

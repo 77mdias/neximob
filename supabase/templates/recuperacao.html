@@ -2,22 +2,53 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Crie uma nova senha</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light only" />
+    <title>Pedido de nova senha</title>
+    <style>
+      @media (max-width: 480px) {
+        .margem { padding-left: 24px !important; padding-right: 24px !important; }
+        .titulo { font-size: 28px !important; }
+      }
+    </style>
   </head>
-  <body style="margin: 0; padding: 24px 12px; background: #f2f1e8; color: #1d2326; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  <body style="margin: 0; padding: 0; background: #f2f1e8;">
+    <div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">Recebemos um pedido para trocar a sua senha. Confira se foi você antes de continuar.</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f2f1e8">
       <tr>
-        <td align="center">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 520px; background: #ffffff; border-radius: 8px;">
+        <td align="center" style="padding: 32px 12px;">
+          <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 560px;">
             <tr>
-              <td style="padding: 32px;">
-                <img src="{{ .SiteURL }}/brand/logo-email.png" alt="Neximob" height="36" style="display: block; height: 36px; width: auto; border: 0;" />
-                <h1 style="margin: 28px 0 12px; font-size: 22px; line-height: 1.3;">Crie uma nova senha</h1>
-                <p style="margin: 0 0 24px;">Recebemos um pedido para trocar a senha da sua conta no Neximob.</p>
-                <a href="{{ .SiteURL }}/auth/callback?next=/nova-senha&amp;type=recovery&amp;token_hash={{ .TokenHash }}" style="display: inline-block; padding: 14px 24px; background: #611427; border-radius: 6px; color: #ffffff; font-weight: bold; text-decoration: none;">Criar nova senha</a>
-                <p style="margin: 24px 0 0; font-size: 14px; color: #4a4e4b;">Se o botão não abrir, copie este endereço no navegador:<br /><span style="word-break: break-all;">{{ .SiteURL }}/auth/callback?next=/nova-senha&amp;type=recovery&amp;token_hash={{ .TokenHash }}</span></p>
-                <p style="margin: 24px 0 0; font-size: 14px; color: #4a4e4b;">O link vale por 1 hora e só funciona uma vez. Se você não pediu a troca, ignore esta mensagem: a sua senha continua a mesma.</p>
+              <td class="margem" bgcolor="#dddcc5" align="left" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: 32px 40px 36px; border-radius: 12px 12px 0 0;">
+                <img src="{{ .SiteURL }}/brand/logo-email.png" width="160" height="33" alt="Neximob" style="display: block; width: 160px; height: auto; border: 0; font-size: 20px; font-weight: bold; color: #1d2326;" />
+                <h1 class="titulo" style="margin: 36px 0 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #1d2326;">Pedido de nova senha</h1>
+              </td>
+            </tr>
+            <tr>
+              <td class="margem" bgcolor="#ffffff" align="left" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: 32px 40px 36px; border-radius: 0 0 12px 12px; font-size: 16px; line-height: 1.6; color: #1d2326;">
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Olá!</p>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Recebemos um pedido para criar uma nova senha para a conta <strong>{{ .Email }}</strong> no Neximob.</p>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Se foi você, não se preocupe: esquecer a senha acontece com todo mundo. Use o botão abaixo para escolher outra. Os seus clientes, as cobranças e os prazos continuam exatamente como estavam.</p>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 28px 0;">
+                  <tr>
+                    <td bgcolor="#611427" style="border-radius: 6px; mso-padding-alt: 16px 30px;">
+                      <a href="{{ .SiteURL }}/auth/callback?next=/nova-senha&amp;type=recovery&amp;token_hash={{ .TokenHash }}" style="display: inline-block; padding: 16px 30px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.2; font-weight: bold; color: #ffffff; text-decoration: none; border-radius: 6px;">Criar nova senha</a>
+                    </td>
+                  </tr>
+                </table>
+                <h2 style="margin: 32px 0 10px; font-size: 19px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; color: #1d2326;">Não foi você quem pediu?</h2>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Então não toque no botão e não precisa fazer mais nada. A sua senha atual continua valendo, e o pedido sozinho não dá acesso à sua conta. Pode ser só alguém que digitou o e-mail errado.</p>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Se estes pedidos se repetirem, confira também a segurança do seu e-mail, porque é por ele que a senha é trocada.</p>
+                <h2 style="margin: 32px 0 10px; font-size: 19px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; color: #1d2326;">Para a sua segurança</h2>
+                <ul style="margin: 0 0 16px; padding: 0 0 0 20px;"><li style="margin: 0 0 10px; overflow-wrap: anywhere;">O link vale por 1 hora e só funciona uma vez.</li><li style="margin: 0 0 10px; overflow-wrap: anywhere;">Não encaminhe este e-mail. Quem tiver o link consegue trocar a sua senha.</li><li style="margin: 0 0 10px; overflow-wrap: anywhere;">Escolha uma senha que você não usa em nenhum outro lugar, com pelo menos 8 caracteres.</li><li style="margin: 0 0 10px; overflow-wrap: anywhere;">Nunca pedimos a sua senha por e-mail, telefone ou WhatsApp.</li></ul>
+                <p style="margin: 0 0 16px; overflow-wrap: anywhere;">Assim que a senha for trocada, enviamos outro e-mail avisando. Se ele chegar sem você ter feito a troca, siga as instruções dele na hora.</p>
+                <p style="margin: 32px 0 0;">Com cuidado,<br /><strong>Equipe Neximob</strong></p>
+                <p style="margin: 24px 0 0; padding-top: 20px; border-top: 1px solid #e2e0d2; font-size: 14px; line-height: 1.55; color: #4a4e4b;">O botão não abriu? Copie este endereço no navegador:<br /><a href="{{ .SiteURL }}/auth/callback?next=/nova-senha&amp;type=recovery&amp;token_hash={{ .TokenHash }}" style="color: #611427; word-break: break-all;">{{ .SiteURL }}/auth/callback?next=/nova-senha&amp;type=recovery&amp;token_hash={{ .TokenHash }}</a></p>
+              </td>
+            </tr>
+            <tr>
+              <td class="margem" align="left" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: 24px 40px 0; font-size: 13px; line-height: 1.55; color: #5a5d56; overflow-wrap: anywhere;">
+                Mensagem automática sobre a sua conta no Neximob, o sistema de honorários e prazos para contadores.<br /><a href="{{ .SiteURL }}" style="color: #611427;">Abrir o Neximob</a>
               </td>
             </tr>
           </table>

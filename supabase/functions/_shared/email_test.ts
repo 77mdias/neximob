@@ -1,14 +1,8 @@
 import assert from "node:assert/strict";
-import { enviarPeloResend, escaparHtml, falhaTemporaria, montarRemetente, textoParaHtml } from "./email.ts";
+import { enviarPeloResend, escaparHtml, falhaTemporaria, montarRemetente } from "./email.ts";
 
 Deno.test("escapa HTML", () => {
   assert.equal(escaparHtml(`<b>"Ana" & 'Bia'</b>`), "&lt;b&gt;&quot;Ana&quot; &amp; &#39;Bia&#39;&lt;/b&gt;");
-});
-
-Deno.test("converte parágrafos e quebras de linha em HTML", () => {
-  const html = textoParaHtml("Olá, Maria!\nLinha 2\n\nTambém está em aberto: <outubro>.");
-  assert.match(html, /<p>Olá, Maria!<br>Linha 2<\/p>/);
-  assert.match(html, /<p>Também está em aberto: &lt;outubro&gt;.<\/p>/);
 });
 
 Deno.test("remetente usa o nome do contador e remove caracteres perigosos", () => {
@@ -33,6 +27,7 @@ const EMAIL = {
   responderPara: "contador@example.com",
   assunto: "Lembrete",
   texto: "Olá!",
+  html: "<p>Olá!</p>",
   chaveIdempotencia: "envio-123",
 };
 
@@ -51,6 +46,7 @@ Deno.test("envio aceito devolve o id do Resend e manda a chave de idempotência"
   assert.deepEqual(corpo.to, ["maria@example.com"]);
   assert.equal(corpo.reply_to, "contador@example.com");
   assert.equal(corpo.text, "Olá!");
+  assert.equal(corpo.html, "<p>Olá!</p>");
 });
 
 Deno.test("erro de validação é falha definitiva", async () => {

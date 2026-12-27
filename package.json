@@ -22,6 +22,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "emails:gerar": "node scripts/gerar-emails.mjs",
     "fonts:sync": "node scripts/sync-fonts.mjs"
   },
   "dependencies": {
