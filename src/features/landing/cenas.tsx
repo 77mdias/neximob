@@ -1,20 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CLIENTES, DUVIDAS, GUIAS, INDICADORES, OBJETOS, PASSOS, type Status } from "./conteudo";
+import { Linha } from "./linha";
 
 function Selo({ status, children }: { status: Status; children: ReactNode }) {
   return (
     <span className="lp-selo" data-status={status}>
       {children}
-    </span>
-  );
-}
-
-/** Linha de manchete com máscara: o texto entra e sai por dentro dela. */
-function Linha({ children }: { children: ReactNode }) {
-  return (
-    <span className="lp-mascara">
-      <span className="lp-linha">{children}</span>
     </span>
   );
 }

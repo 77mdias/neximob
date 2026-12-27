@@ -59,6 +59,13 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        <link
+          rel="preload"
+          href="/fonts/bricolage-grotesque-latin-wght-normal.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-[var(--nx-bg)] font-sans text-[14px] leading-[1.45] text-[var(--nx-text)] antialiased selection:bg-[var(--nx-accent-tint)] selection:text-[var(--nx-accent)]">

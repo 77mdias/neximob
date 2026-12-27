@@ -24,13 +24,6 @@ export const metadata: Metadata = {
 export default function LandingPage() {
   return (
     <ScrollStory>
-      <link
-        rel="preload"
-        href="/fonts/bricolage-grotesque-latin-wght-normal.woff2"
-        as="font"
-        type="font/woff2"
-        crossOrigin="anonymous"
-      />
       <Topo />
       <main id="conteudo-principal">
         <Abertura />

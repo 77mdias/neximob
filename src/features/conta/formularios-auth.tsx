@@ -1,6 +1,5 @@
 "use client";
 
-import { Eye, EyeOff, MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import {
@@ -10,6 +9,9 @@ import {
   reenviarConfirmacaoAction,
   solicitarRecuperacaoAction,
 } from "@/server/actions/auth";
+import { Aviso, BotaoEnviar, Campo, CampoSenha } from "./campos";
+import { CenaLembrete } from "./cenas-conta";
+import { TelaConta } from "./tela-conta";
 
 export function FormEntrar({
   contaExcluida = false,
@@ -20,7 +22,6 @@ export function FormEntrar({
 }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [mostrarSenha, setMostrarSenha] = useState(false);
   const [erro, setErro] = useState<string | null>(
     linkInvalido
       ? "O link de confirmação expirou ou já foi usado. Entre ou solicite um novo."
@@ -43,126 +44,56 @@ export function FormEntrar({
   }
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="font-serif text-[26px] font-semibold tracking-tight text-[var(--nx-text)]">
-          Entrar no Neximob
-        </h1>
-        <p className="mt-1 text-[14px] text-[var(--nx-text-body)]">
-          Acesse o controle mensal do seu escritório.
-        </p>
-      </div>
+    <>
+      <h1>Entrar</h1>
+      <p>O mês continua de onde você parou.</p>
 
       {contaExcluida ? (
-        <div
-          role="status"
-          className="rounded-[6px] border border-[var(--nx-status-paid-border)] bg-[var(--nx-status-paid-bg)] p-3 text-[13px] text-[var(--nx-status-paid-fg)]"
-        >
-          Sua conta e todos os dados do escritório foram excluídos permanentemente.
-        </div>
+        <Aviso tipo="ok">Sua conta e todos os dados do escritório foram excluídos permanentemente.</Aviso>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label
-            htmlFor="entrar-email"
-            className="block text-[13px] font-medium text-[var(--nx-text-strong)]"
-          >
-            E-mail
-          </label>
-          <input
-            id="entrar-email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="voce@escritorio.com.br"
-            className="mt-1.5 min-h-[42px] w-full rounded-[6px] border border-[var(--nx-border-strong)] bg-[var(--nx-input-bg)] px-3 text-[14px] text-[var(--nx-text)]"
-          />
-          {fieldErrors.email ? (
-            <p className="mt-1 text-[12px] text-[var(--nx-status-overdue-fg)]">
-              {fieldErrors.email}
-            </p>
-          ) : null}
-        </div>
+      <form onSubmit={handleSubmit} className="tc-form">
+        <Campo
+          id="entrar-email"
+          rotulo="E-mail"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="voce@escritorio.com.br"
+          erro={fieldErrors.email}
+        />
+        <CampoSenha
+          id="entrar-senha"
+          rotulo="Senha"
+          autoComplete="current-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          erro={fieldErrors.password}
+        />
 
-        <div>
-          <div className="flex items-center justify-between gap-2">
-            <label
-              htmlFor="entrar-senha"
-              className="block text-[13px] font-medium text-[var(--nx-text-strong)]"
-            >
-              Senha
-            </label>
-            <Link
-              href="/esqueci-senha"
-              className="text-[12px] font-medium text-[var(--nx-accent)] hover:underline"
-            >
-              Esqueci minha senha
-            </Link>
-          </div>
-          <div className="relative mt-1.5">
-            <input
-              id="entrar-senha"
-              type={mostrarSenha ? "text" : "password"}
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="min-h-[42px] w-full rounded-[6px] border border-[var(--nx-border-strong)] bg-[var(--nx-input-bg)] pr-10 pl-3 text-[14px] text-[var(--nx-text)]"
-            />
-            <button
-              type="button"
-              onClick={() => setMostrarSenha((v) => !v)}
-              aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
-              className="absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] text-[var(--nx-text-muted)] hover:bg-[var(--nx-surface-muted)]"
-            >
-              {mostrarSenha ? (
-                <EyeOff className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Eye className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-          {fieldErrors.password ? (
-            <p className="mt-1 text-[12px] text-[var(--nx-status-overdue-fg)]">
-              {fieldErrors.password}
-            </p>
-          ) : null}
-        </div>
+        {erro && Object.keys(fieldErrors).length === 0 ? <Aviso tipo="erro">{erro}</Aviso> : null}
 
-        {erro && Object.keys(fieldErrors).length === 0 ? (
-          <p
-            role="alert"
-            className="rounded-[6px] border border-[var(--nx-status-overdue-border)] bg-[var(--nx-status-overdue-bg)] px-3 py-2 text-[13px] text-[var(--nx-status-overdue-fg)]"
-          >
-            {erro}
-          </p>
-        ) : null}
-
-        <button
-          type="submit"
-          disabled={pending}
-          className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center rounded-[6px] border-[1.5px] border-[var(--nx-accent-border)] bg-[var(--nx-accent-btn-bg)] px-4 text-[14px] font-medium text-[var(--nx-accent-fg)] transition hover:bg-[var(--nx-accent-hover)] disabled:opacity-50"
-        >
-          {pending ? "Entrando..." : "Entrar"}
-        </button>
+        <BotaoEnviar pendente={pending}>{pending ? "Entrando..." : "Entrar"}</BotaoEnviar>
+        <Link href="/esqueci-senha" className="lp-texto-link">
+          Esqueci minha senha
+        </Link>
       </form>
 
-      <p className="border-t border-[var(--nx-border-subtle)] pt-4 text-center text-[13px] text-[var(--nx-text-body)]">
-        Ainda não tem conta?{" "}
-        <Link href="/criar-conta" className="font-medium text-[var(--nx-accent)] hover:underline">
-          Criar conta grátis
+      <p className="tc-troca">
+        Ainda não tem conta?
+        <Link href="/criar-conta" className="lp-texto-link">
+          Criar conta
         </Link>
       </p>
-    </div>
+    </>
   );
 }
 
-export function FormCriarConta() {
+export function FormCriarConta({ mesIso }: { mesIso: string }) {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [mostrarSenha, setMostrarSenha] = useState(false);
   const [aceitouTermos, setAceitouTermos] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -187,160 +118,80 @@ export function FormCriarConta() {
   }
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="font-serif text-[26px] font-semibold tracking-tight text-[var(--nx-text)]">
-          Criar conta no Neximob
-        </h1>
-        <p className="mt-1 text-[14px] text-[var(--nx-text-body)]">
-          Organize honorários, guias e lembretes em minutos.
-        </p>
-      </div>
+    <TelaConta tom="areia" cena={<CenaLembrete nome={nome} mesIso={mesIso} />}>
+      <h1>Criar conta</h1>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label
-            htmlFor="cadastro-nome"
-            className="block text-[13px] font-medium text-[var(--nx-text-strong)]"
-          >
-            Seu nome ou do escritório
-          </label>
-          <input
-            id="cadastro-nome"
-            type="text"
-            autoComplete="name"
-            value={nome}
-            onChange={(e) => setNome(e.target.value)}
-            placeholder="Ex.: Ana Contabilidade"
-            maxLength={200}
-            className="mt-1.5 min-h-[42px] w-full rounded-[6px] border border-[var(--nx-border-strong)] bg-[var(--nx-input-bg)] px-3 text-[14px] text-[var(--nx-text)]"
-          />
-          {fieldErrors.nome ? (
-            <p className="mt-1 text-[12px] text-[var(--nx-status-overdue-fg)]">
-              {fieldErrors.nome}
-            </p>
-          ) : null}
-        </div>
-
-        <div>
-          <label
-            htmlFor="cadastro-email"
-            className="block text-[13px] font-medium text-[var(--nx-text-strong)]"
-          >
-            E-mail
-          </label>
-          <input
-            id="cadastro-email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="voce@escritorio.com.br"
-            className="mt-1.5 min-h-[42px] w-full rounded-[6px] border border-[var(--nx-border-strong)] bg-[var(--nx-input-bg)] px-3 text-[14px] text-[var(--nx-text)]"
-          />
-          {fieldErrors.email ? (
-            <p className="mt-1 text-[12px] text-[var(--nx-status-overdue-fg)]">
-              {fieldErrors.email}
-            </p>
-          ) : null}
-        </div>
+      <form onSubmit={handleSubmit} className="tc-form">
+        <Campo
+          id="cadastro-nome"
+          rotulo="Seu nome ou do escritório"
+          type="text"
+          autoComplete="name"
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
+          placeholder="Ex.: Ana Contabilidade"
+          maxLength={200}
+          erro={fieldErrors.nome}
+        />
+        <Campo
+          id="cadastro-email"
+          rotulo="E-mail"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="voce@escritorio.com.br"
+          erro={fieldErrors.email}
+        />
+        <CampoSenha
+          id="cadastro-senha"
+          rotulo="Senha (mínimo 8 caracteres)"
+          autoComplete="new-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          erro={fieldErrors.password}
+        />
 
         <div>
-          <label
-            htmlFor="cadastro-senha"
-            className="block text-[13px] font-medium text-[var(--nx-text-strong)]"
-          >
-            Senha (mínimo 8 caracteres)
-          </label>
-          <div className="relative mt-1.5">
-            <input
-              id="cadastro-senha"
-              type={mostrarSenha ? "text" : "password"}
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="min-h-[42px] w-full rounded-[6px] border border-[var(--nx-border-strong)] bg-[var(--nx-input-bg)] pr-10 pl-3 text-[14px] text-[var(--nx-text)]"
-            />
-            <button
-              type="button"
-              onClick={() => setMostrarSenha((v) => !v)}
-              aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
-              className="absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] text-[var(--nx-text-muted)] hover:bg-[var(--nx-surface-muted)]"
-            >
-              {mostrarSenha ? (
-                <EyeOff className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Eye className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-          {fieldErrors.password ? (
-            <p className="mt-1 text-[12px] text-[var(--nx-status-overdue-fg)]">
-              {fieldErrors.password}
-            </p>
-          ) : null}
-        </div>
-
-        <div>
-          <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-snug text-[var(--nx-text-body)]">
+          <label className="tc-aceite">
             <input
               type="checkbox"
               checked={aceitouTermos}
               onChange={(e) => setAceitouTermos(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--nx-accent)]"
+              aria-invalid={fieldErrors.aceitouTermos ? true : undefined}
+              aria-describedby={fieldErrors.aceitouTermos ? "cadastro-termos-erro" : undefined}
             />
             <span>
               Li e concordo com os{" "}
-              <Link
-                href="/termos"
-                target="_blank"
-                className="font-medium text-[var(--nx-accent)] underline"
-              >
+              <Link href="/termos" target="_blank">
                 Termos de Uso
               </Link>{" "}
               e a{" "}
-              <Link
-                href="/privacidade"
-                target="_blank"
-                className="font-medium text-[var(--nx-accent)] underline"
-              >
+              <Link href="/privacidade" target="_blank">
                 Política de Privacidade
               </Link>
               .
             </span>
           </label>
           {fieldErrors.aceitouTermos ? (
-            <p className="mt-1 text-[12px] text-[var(--nx-status-overdue-fg)]">
+            <p id="cadastro-termos-erro" role="alert" className="tc-erro">
               {fieldErrors.aceitouTermos}
             </p>
           ) : null}
         </div>
 
-        {erro && Object.keys(fieldErrors).length === 0 ? (
-          <p
-            role="alert"
-            className="rounded-[6px] border border-[var(--nx-status-overdue-border)] bg-[var(--nx-status-overdue-bg)] px-3 py-2 text-[13px] text-[var(--nx-status-overdue-fg)]"
-          >
-            {erro}
-          </p>
-        ) : null}
+        {erro && Object.keys(fieldErrors).length === 0 ? <Aviso tipo="erro">{erro}</Aviso> : null}
 
-        <button
-          type="submit"
-          disabled={pending}
-          className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center rounded-[6px] border-[1.5px] border-[var(--nx-accent-border)] bg-[var(--nx-accent-btn-bg)] px-4 text-[14px] font-medium text-[var(--nx-accent-fg)] transition hover:bg-[var(--nx-accent-hover)] disabled:opacity-50"
-        >
-          {pending ? "Criando conta..." : "Criar conta"}
-        </button>
+        <BotaoEnviar pendente={pending}>{pending ? "Criando conta..." : "Criar conta"}</BotaoEnviar>
       </form>
 
-      <p className="border-t border-[var(--nx-border-subtle)] pt-4 text-center text-[13px] text-[var(--nx-text-body)]">
-        Já tem conta?{" "}
-        <Link href="/entrar" className="font-medium text-[var(--nx-accent)] hover:underline">
+      <p className="tc-troca">
+        Já tem conta?
+        <Link href="/entrar" className="lp-texto-link">
           Entrar
         </Link>
       </p>
-    </div>
+    </TelaConta>
   );
 }
 
@@ -363,60 +214,39 @@ export function PainelConfirmarEmail({ email }: { email: string }) {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--nx-surface-brand)] text-[var(--nx-text)]">
-        <MailCheck className="h-5 w-5" aria-hidden="true" />
-      </div>
-
-      <h1 className="font-serif text-[25px] font-semibold tracking-tight text-[var(--nx-text)]">
-        Confirme seu e-mail
-      </h1>
-
-      <p className="text-[14px] leading-relaxed text-[var(--nx-text-body)]">
+    <>
+      <h1>Confirme o seu e-mail</h1>
+      <p>
         Enviamos um link de confirmação{" "}
         {email ? (
           <>
-            para <strong className="text-[var(--nx-text)]">{email}</strong>
+            para <strong className="tc-email-destino">{email}</strong>
           </>
         ) : (
           "para o endereço informado"
         )}
-        . Abra o e-mail e clique no botão para ativar sua conta e concluir os primeiros passos.
+        . Abra o e-mail e toque em Confirmar e-mail para ativar a conta e concluir os primeiros passos.
       </p>
 
-      {erro ? (
-        <p className="text-[13px] text-[var(--nx-status-overdue-fg)]" role="alert">
-          {erro}
-        </p>
-      ) : null}
-
+      {erro ? <Aviso tipo="erro">{erro}</Aviso> : null}
       {reenviado ? (
-        <p className="rounded-[6px] border border-[var(--nx-status-paid-border)] bg-[var(--nx-status-paid-bg)] p-3 text-[13px] text-[var(--nx-status-paid-fg)]">
+        <Aviso tipo="ok">
           Se este cadastro ainda precisa de confirmação, o link chega em instantes. Confira também a caixa de spam.
           Para pedir outro, aguarde 1 minuto.
-        </p>
+        </Aviso>
       ) : null}
 
-      <div className="flex flex-col gap-2 pt-2">
+      <div className="tc-form">
         {email ? (
-          <button
-            type="button"
-            disabled={pending}
-            onClick={handleReenviar}
-            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-[6px] border border-[var(--nx-border)] bg-[var(--nx-bg)] px-4 text-[14px] font-medium text-[var(--nx-text-strong)] hover:bg-[var(--nx-surface-subtle)] disabled:opacity-50"
-          >
-            {pending ? "Reenviando..." : "Reenviar e-mail de confirmação"}
+          <button type="button" disabled={pending} onClick={handleReenviar} className="lp-botao tc-botao-claro">
+            {pending ? "Reenviando..." : "Reenviar o e-mail"}
           </button>
         ) : null}
-
-        <Link
-          href="/entrar"
-          className="inline-flex min-h-[40px] items-center justify-center rounded-[6px] text-[13px] font-medium text-[var(--nx-accent)] hover:underline"
-        >
+        <Link href="/entrar" className="lp-texto-link">
           Voltar para entrar
         </Link>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -443,73 +273,39 @@ export function FormEsqueciSenha() {
   }
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="font-serif text-[25px] font-semibold tracking-tight text-[var(--nx-text)]">
-          Recuperar acesso
-        </h1>
-        <p className="mt-1 text-[14px] text-[var(--nx-text-body)]">
-          Informe seu e-mail para receber um link de redefinição de senha.
-        </p>
-      </div>
+    <>
+      <h1>Recuperar acesso</h1>
+      <p>Informe o seu e-mail para receber um link e escolher outra senha.</p>
 
       {enviado ? (
-        <div
-          role="status"
-          className="space-y-3 rounded-[6px] border border-[var(--nx-status-paid-border)] bg-[var(--nx-status-paid-bg)] p-4 text-[13px] text-[var(--nx-status-paid-fg)]"
-        >
-          <p>
-            Se houver uma conta cadastrada com este e-mail, enviaremos um link para você escolher
-            uma nova senha.
-          </p>
-        </div>
+        <Aviso tipo="ok">
+          Se houver uma conta cadastrada com este e-mail, enviaremos um link para você escolher uma nova senha.
+        </Aviso>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="recuperar-email"
-              className="block text-[13px] font-medium text-[var(--nx-text-strong)]"
-            >
-              E-mail
-            </label>
-            <input
-              id="recuperar-email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="voce@escritorio.com.br"
-              className="mt-1.5 min-h-[42px] w-full rounded-[6px] border border-[var(--nx-border-strong)] bg-[var(--nx-input-bg)] px-3 text-[14px] text-[var(--nx-text)]"
-            />
-            {fieldErrors.email ? (
-              <p className="mt-1 text-[12px] text-[var(--nx-status-overdue-fg)]">
-                {fieldErrors.email}
-              </p>
-            ) : null}
-          </div>
+        <form onSubmit={handleSubmit} className="tc-form">
+          <Campo
+            id="recuperar-email"
+            rotulo="E-mail"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="voce@escritorio.com.br"
+            erro={fieldErrors.email}
+          />
 
-          {erro && Object.keys(fieldErrors).length === 0 ? (
-            <p className="text-[13px] text-[var(--nx-status-overdue-fg)]" role="alert">
-              {erro}
-            </p>
-          ) : null}
+          {erro && Object.keys(fieldErrors).length === 0 ? <Aviso tipo="erro">{erro}</Aviso> : null}
 
-          <button
-            type="submit"
-            disabled={pending}
-            className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center rounded-[6px] border-[1.5px] border-[var(--nx-accent-border)] bg-[var(--nx-accent-btn-bg)] px-4 text-[14px] font-medium text-[var(--nx-accent-fg)] hover:bg-[var(--nx-accent-hover)] disabled:opacity-50"
-          >
-            {pending ? "Enviando..." : "Enviar link de recuperação"}
-          </button>
+          <BotaoEnviar pendente={pending}>{pending ? "Enviando..." : "Enviar link de recuperação"}</BotaoEnviar>
         </form>
       )}
 
-      <p className="border-t border-[var(--nx-border-subtle)] pt-4 text-center text-[13px]">
-        <Link href="/entrar" className="font-medium text-[var(--nx-accent)] hover:underline">
+      <p className="tc-troca">
+        <Link href="/entrar" className="lp-texto-link">
           Voltar para entrar
         </Link>
       </p>
-    </div>
+    </>
   );
 }
 
@@ -534,78 +330,32 @@ export function FormNovaSenha() {
   }
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="font-serif text-[25px] font-semibold tracking-tight text-[var(--nx-text)]">
-          Definir nova senha
-        </h1>
-        <p className="mt-1 text-[14px] text-[var(--nx-text-body)]">
-          Escolha uma senha com pelo menos 8 caracteres.
-        </p>
-      </div>
+    <>
+      <h1>Definir nova senha</h1>
+      <p>Escolha uma senha com pelo menos 8 caracteres.</p>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label
-            htmlFor="nova-senha"
-            className="block text-[13px] font-medium text-[var(--nx-text-strong)]"
-          >
-            Nova senha
-          </label>
-          <input
-            id="nova-senha"
-            type="password"
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1.5 min-h-[42px] w-full rounded-[6px] border border-[var(--nx-border-strong)] bg-[var(--nx-input-bg)] px-3 text-[14px] text-[var(--nx-text)]"
-          />
-          {fieldErrors.password ? (
-            <p className="mt-1 text-[12px] text-[var(--nx-status-overdue-fg)]">
-              {fieldErrors.password}
-            </p>
-          ) : null}
-        </div>
+      <form onSubmit={handleSubmit} className="tc-form">
+        <CampoSenha
+          id="nova-senha"
+          rotulo="Nova senha"
+          autoComplete="new-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          erro={fieldErrors.password}
+        />
+        <CampoSenha
+          id="confirmar-nova-senha"
+          rotulo="Confirmar nova senha"
+          autoComplete="new-password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          erro={fieldErrors.confirmPassword}
+        />
 
-        <div>
-          <label
-            htmlFor="confirmar-nova-senha"
-            className="block text-[13px] font-medium text-[var(--nx-text-strong)]"
-          >
-            Confirmar nova senha
-          </label>
-          <input
-            id="confirmar-nova-senha"
-            type="password"
-            autoComplete="new-password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            className="mt-1.5 min-h-[42px] w-full rounded-[6px] border border-[var(--nx-border-strong)] bg-[var(--nx-input-bg)] px-3 text-[14px] text-[var(--nx-text)]"
-          />
-          {fieldErrors.confirmPassword ? (
-            <p className="mt-1 text-[12px] text-[var(--nx-status-overdue-fg)]">
-              {fieldErrors.confirmPassword}
-            </p>
-          ) : null}
-        </div>
+        {erro && Object.keys(fieldErrors).length === 0 ? <Aviso tipo="erro">{erro}</Aviso> : null}
 
-        {erro && Object.keys(fieldErrors).length === 0 ? (
-          <p
-            role="alert"
-            className="rounded-[6px] border border-[var(--nx-status-overdue-border)] bg-[var(--nx-status-overdue-bg)] px-3 py-2 text-[13px] text-[var(--nx-status-overdue-fg)]"
-          >
-            {erro}
-          </p>
-        ) : null}
-
-        <button
-          type="submit"
-          disabled={pending}
-          className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center rounded-[6px] border-[1.5px] border-[var(--nx-accent-border)] bg-[var(--nx-accent-btn-bg)] px-4 text-[14px] font-medium text-[var(--nx-accent-fg)] hover:bg-[var(--nx-accent-hover)] disabled:opacity-50"
-        >
-          {pending ? "Salvando..." : "Salvar nova senha"}
-        </button>
+        <BotaoEnviar pendente={pending}>{pending ? "Salvando..." : "Salvar nova senha"}</BotaoEnviar>
       </form>
-    </div>
+    </>
   );
 }

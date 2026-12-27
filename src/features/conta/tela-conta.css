@@ -1,0 +1,624 @@
+/*
+ * Telas de conta: entrar, criar conta, senhas, confirmação de e-mail, primeiros passos e avisos de tela cheia.
+ * Usa as peças da landing (.lp-*). A cena tem cor fixa, como lá; a ficha do formulário segue o tema do app (--nx-*).
+ * Dentro da cena as medidas são em cqw: 1cqw = 1% da largura útil dela (sem a margem), no computador e no celular.
+ * O CSS da landing pode carregar depois deste: ao ajustar uma peça .lp-*, vencer pela especificidade, nunca pela ordem.
+ */
+
+.lp.tc {
+  --campo: var(--areia);
+  --tinta: var(--grafite);
+
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  overflow: clip;
+  background: var(--nx-bg);
+  color-scheme: inherit;
+}
+.tc[data-tom="amarelo"] {
+  --campo: #f3cd8b;
+}
+.tc[data-tom="vinho"] {
+  --campo: var(--vinho);
+  --tinta: var(--areia);
+}
+.tc[data-tom="oliva"] {
+  --campo: #4a4b44;
+  --tinta: var(--areia);
+}
+.tc[data-tom="verde"] {
+  --campo: var(--verde);
+  --tinta: var(--areia);
+}
+
+.tc-topo {
+  --nx-focus-ring: var(--tinta);
+
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  display: flex;
+  height: var(--topo);
+  align-items: center;
+  padding-inline: var(--margem);
+}
+.tc-topo a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.tc-topo img {
+  width: auto;
+  height: 28px;
+}
+
+/* ---------- Cena ---------- */
+.tc-cena {
+  --nx-focus-ring: var(--tinta);
+
+  position: relative;
+  /* Acima da ficha: os objetos passam da borda para o lado do formulário. */
+  z-index: 1;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--topo) + 4px) var(--margem) 24px;
+  background: var(--campo);
+  color: var(--tinta);
+}
+/* A linha mais longa ("Mesmo escritório.") mede 8,09em, ou 95cqw. Título novo: medir antes de subir a letra. */
+.lp.tc .tc-grito {
+  font-family: var(--display);
+  font-size: min(11.8cqw, 14svh);
+  font-weight: 800;
+}
+.tc-apoio {
+  position: relative;
+  z-index: 1;
+  max-width: 25em;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.tc-cena mark {
+  padding: 0.02em 0.22em;
+  border-radius: 0.18em;
+  background: #f9ecef;
+  color: var(--vinho);
+}
+.tc-cena .lp-botao {
+  background: var(--tinta);
+  color: var(--campo);
+}
+.tc-cena .lp-botao:hover {
+  background: color-mix(in srgb, var(--tinta) 86%, var(--campo));
+}
+
+.tc-objeto {
+  z-index: 1;
+  width: var(--l);
+  pointer-events: none;
+}
+.tc-objeto s {
+  text-decoration-thickness: 0.12em;
+}
+
+/* Entrar */
+.tc-foto {
+  position: relative;
+  height: 20svh;
+  margin: calc((var(--topo) + 4px) * -1) calc(var(--margem) * -1) 0;
+  mask-image: repeating-linear-gradient(
+    90deg,
+    #000 0 calc(var(--persiana) * 16.9%),
+    transparent calc(var(--persiana) * 16.9%) 16.667%
+  );
+}
+.tc-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 85%;
+}
+/* Escurece o alto, para a marca, e funde a base no vinho, para o número do dia. */
+.tc-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(97 20 39 / 0.92), rgb(97 20 39 / 0) 72%),
+    linear-gradient(to bottom, rgb(29 35 38 / 0.78), rgb(29 35 38 / 0.1) 62%);
+}
+.tc-hoje {
+  position: relative;
+}
+.tc-dia {
+  display: block;
+  margin-top: -0.4em;
+  font-family: var(--display);
+  font-size: min(30cqw, 16svh);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+}
+.tc-regua {
+  display: none;
+}
+.tc-foto ~ .tc-postit {
+  --l: 23cqw;
+  --giro: 7deg;
+  top: calc(20svh - 21cqw);
+  right: 5cqw;
+  bottom: auto;
+}
+
+/* Post-it: a letra acompanha a largura do papel. */
+.tc .tc-postit span {
+  inset: 24% 12% auto;
+  color: var(--vinho);
+  font-size: calc(var(--l) * 0.158);
+}
+.tc-postit {
+  --l: 34cqw;
+  --giro: -7deg;
+  right: 5cqw;
+  bottom: -5cqw;
+}
+
+/* O lembrete que se escreve sozinho */
+.lp .tc-email {
+  position: relative;
+  z-index: 1;
+  align-self: stretch;
+  /* No celular o cartão fica a cavalo entre a cena e o formulário. */
+  margin: 18px 0 -56px;
+  overflow-wrap: anywhere;
+}
+.lp .tc-email > div {
+  gap: 2px;
+}
+.lp .tc-email strong {
+  font-size: 1.12em;
+}
+.tc-apoio:has(~ .tc-email) {
+  display: none;
+}
+.tc-cena:has(> .tc-email) + .tc-ficha {
+  padding-top: 64px;
+}
+.tc-cena > .tc-caderno,
+.tc-cena > .tc-caneta {
+  display: none;
+}
+
+.tc-celular {
+  --l: 22cqw;
+  --giro: 9deg;
+  right: 6cqw;
+  bottom: -5cqw;
+}
+.tc .tc-celular span {
+  inset: 22% 10% auto;
+  padding: 0.7em 0.8em;
+  border-radius: 0.9em 0.9em 0.9em 0.2em;
+  background: var(--branco);
+  color: var(--grafite);
+  font-family: var(--font-sans);
+  font-size: calc(var(--l) * 0.098);
+  font-weight: 500;
+}
+
+.tc-caderno-aberto .tc-caderno {
+  --l: 44cqw;
+  --giro: -7deg;
+  right: -5cqw;
+  bottom: -5cqw;
+}
+
+/* Texto ao lado do objeto: a altura mínima garante o espaço dele no celular. */
+.tc-apoio-base,
+.tc-caderno-aberto .tc-apoio {
+  min-height: 27cqw;
+  max-width: min(25em, 60cqw);
+}
+
+/* ---------- Ficha do formulário ---------- */
+.tc-ficha {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px var(--margem) 24px;
+  color: var(--nx-text);
+  font-size: 17px;
+}
+.tc-ficha > * {
+  width: 100%;
+  max-width: 560px;
+}
+.lp.tc .tc-ficha h1 {
+  font-size: clamp(2.3rem, 3.4vw, 3.9rem);
+}
+.tc-ficha h1 + p {
+  margin-top: 12px;
+  color: var(--nx-text-body);
+}
+.tc-email-destino {
+  color: var(--nx-text);
+  overflow-wrap: anywhere;
+}
+.tc-passo {
+  margin-bottom: 14px;
+  color: var(--nx-text-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+.tc-form {
+  display: grid;
+  gap: 20px;
+  margin-top: 28px;
+}
+.tc-campo label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--nx-text-strong);
+  font-size: 15px;
+  font-weight: 600;
+}
+/* Linha de base grossa, a mesma das perguntas da landing. */
+.tc-entrada {
+  display: flex;
+  min-height: 58px;
+  align-items: stretch;
+  border-bottom: 2px solid var(--nx-text);
+  border-radius: 6px 6px 0 0;
+  background: var(--nx-surface);
+  transition: border-color 200ms var(--ease-standard);
+}
+.tc-entrada:hover,
+.tc-entrada:focus-within {
+  border-color: var(--nx-accent);
+}
+.tc-entrada input {
+  min-width: 0;
+  flex: 1;
+  padding-inline: 16px;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--nx-text);
+  font-size: 18px;
+  font-weight: 500;
+}
+.tc-entrada input::placeholder {
+  color: var(--nx-text-muted);
+  font-weight: 400;
+  opacity: 1;
+}
+/* O navegador pinta de azul o campo que preenche sozinho. */
+.tc-entrada input:autofill {
+  box-shadow: inset 0 0 0 100px var(--nx-surface);
+  caret-color: var(--nx-text);
+  -webkit-text-fill-color: var(--nx-text);
+}
+.tc-entrada:has([aria-invalid="true"]) {
+  border-color: var(--nx-status-overdue-fg);
+}
+.tc-mostrar {
+  padding-inline: 16px;
+  border-radius: 6px;
+  color: var(--nx-text-body);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+.tc-mostrar:hover {
+  color: var(--nx-accent);
+}
+.tc-erro {
+  margin-top: 8px;
+  color: var(--nx-status-overdue-fg);
+  font-size: 15px;
+  font-weight: 500;
+}
+.tc-aviso {
+  padding: 14px 16px;
+  border: 1px solid var(--nx-status-paid-border);
+  border-radius: 6px;
+  background: var(--nx-status-paid-bg);
+  color: var(--nx-status-paid-fg);
+  font-size: 15px;
+}
+.tc-aviso[data-tipo="erro"] {
+  border-color: var(--nx-status-overdue-border);
+  background: var(--nx-status-overdue-bg);
+  color: var(--nx-status-overdue-fg);
+}
+.tc-ficha > .tc-aviso {
+  margin-top: 24px;
+}
+.tc-aceite {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--nx-text-body);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.tc-aceite input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--nx-accent);
+}
+.tc-aceite a {
+  color: var(--nx-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tc-ficha .lp-botao {
+  width: 100%;
+  justify-content: center;
+  gap: 10px;
+  /* No tema escuro o vinho some sobre o grafite: a borda marca o limite do botão. */
+  border: 1.5px solid var(--nx-accent-border);
+  cursor: pointer;
+}
+.tc-ficha .lp-botao:hover {
+  background: var(--nx-accent-hover);
+}
+.tc-ficha .tc-botao-claro {
+  border-color: var(--nx-text);
+  background: transparent;
+  color: var(--nx-text);
+}
+.tc-ficha .tc-botao-claro:hover {
+  background: var(--nx-surface-muted);
+}
+.tc-ficha .lp-botao:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.tc-ficha .lp-texto-link {
+  justify-self: start;
+}
+.tc-ficha .lp-texto-link:hover {
+  color: var(--nx-accent);
+}
+.tc-troca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  margin-top: 20px;
+  color: var(--nx-text-body);
+}
+.tc-troca .lp-texto-link {
+  color: var(--nx-text);
+}
+.tc-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  padding: 0 var(--margem) 12px;
+  color: var(--nx-text-body);
+  font-size: 14px;
+}
+.tc-rodape a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.tc-rodape a:hover {
+  color: var(--nx-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Aviso de tela cheia ---------- */
+.lp.tc-inteira {
+  display: block;
+}
+.tc-inteira .tc-cena {
+  min-height: 100svh;
+}
+.tc-inteira .tc-apoio {
+  max-width: 28em;
+  margin-top: 22px;
+  font-size: 1em;
+}
+/* Em tela pequena o texto passa por cima da calculadora. */
+.tc-inteira .lp-acoes {
+  position: relative;
+  z-index: 2;
+}
+.lp.tc-inteira .tc-grito {
+  font-size: min(11.8cqw, 22svh);
+}
+.tc-calculadora {
+  --l: min(62cqw, 30svh);
+  --giro: 11deg;
+  right: 8cqw;
+  bottom: -8cqw;
+}
+/* Sobre o visor da foto. */
+.tc .tc-calculadora span {
+  top: 13.5%;
+  right: 15%;
+  color: var(--grafite);
+  font-size: calc(var(--l) * 0.155);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Telas largas ---------- */
+@media (min-width: 900px) {
+  .lp.tc:not(.tc-inteira) {
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    grid-template-rows: 1fr auto;
+  }
+  .tc:not(.tc-inteira) .tc-cena {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 600px;
+    align-self: start;
+    grid-area: 1 / 1 / -1 / 2;
+  }
+  .tc-cena {
+    padding: calc(var(--topo) + 3svh) var(--margem) 4svh;
+  }
+  /* Os objetos invadem no máximo 4vw deste lado: o recuo é maior que isso. */
+  .tc-ficha {
+    grid-area: 1 / 2;
+    padding: 48px var(--margem) 24px clamp(52px, 6vw, 120px);
+  }
+  .tc-cena:has(> .tc-email) + .tc-ficha {
+    padding-top: 48px;
+  }
+  .tc-rodape {
+    grid-area: 2 / 2;
+    padding-left: clamp(52px, 6vw, 120px);
+  }
+  .tc-apoio {
+    margin-top: 20px;
+    font-size: clamp(16px, 1.25vw, 20px);
+  }
+  .tc-apoio-base {
+    min-height: 0;
+    max-width: min(25em, 40cqw);
+    margin-top: auto;
+  }
+  .tc-caderno-aberto .tc-apoio {
+    min-height: 0;
+    max-width: 25em;
+  }
+
+  .tc-foto {
+    height: auto;
+    min-height: 0;
+    flex: 1 1 0;
+    margin-top: calc((var(--topo) + 3svh) * -1);
+  }
+  .tc-dia {
+    font-size: min(44cqw, 44svh);
+  }
+  .tc-regua {
+    position: relative;
+    display: grid;
+    margin-top: calc(3svh + 8px);
+    padding-top: 14px;
+    border-top: 2px solid currentcolor;
+    font-size: clamp(10px, 1.7cqw, 13px);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .tc-regua span {
+    position: relative;
+    opacity: 0.72;
+  }
+  .tc-regua [data-hoje] {
+    font-weight: 700;
+    opacity: 1;
+  }
+  .tc-regua [data-hoje]::before {
+    content: "";
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    border-radius: 50%;
+    background: currentcolor;
+  }
+
+  .tc-postit {
+    --l: min(62cqw, 52svh);
+    right: -4cqw;
+    bottom: 5svh;
+  }
+  .tc-foto ~ .tc-postit {
+    --l: min(22cqw, 26svh);
+    top: 30svh;
+    right: -4cqw;
+  }
+
+  .lp .tc-email {
+    margin: auto 3cqw 9svh 13cqw;
+    font-size: clamp(15px, 2.7cqw, 25px);
+  }
+  .tc-apoio:has(~ .tc-email) {
+    display: block;
+  }
+  .tc-cena > .tc-caderno,
+  .tc-cena > .tc-caneta {
+    display: block;
+  }
+  .tc-cena > .tc-caderno {
+    --l: min(84cqw, 84svh);
+    --giro: -9deg;
+    z-index: 0;
+    bottom: -16cqw;
+    left: -14cqw;
+  }
+  .tc-cena > .tc-caneta {
+    --l: 5cqw;
+    --giro: 14deg;
+    right: -2cqw;
+    bottom: 12svh;
+  }
+
+  .tc-celular {
+    --l: min(44cqw, 34svh);
+    --giro: 11deg;
+    right: 2cqw;
+    bottom: -10svh;
+  }
+  .tc-caderno-aberto .tc-caderno {
+    --l: min(76cqw, 58svh);
+    right: -2cqw;
+    bottom: 3svh;
+  }
+
+  .tc-inteira .tc-apoio {
+    margin-top: auto;
+  }
+  .tc-calculadora {
+    --l: min(30cqw, 48svh);
+    right: 7cqw;
+    bottom: -6svh;
+  }
+}
+
+/* ---------- Entrada, só em CSS ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .tc-grito .lp-linha {
+    animation: lp-sobe 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .tc-grito .lp-mascara + .lp-mascara .lp-linha {
+    animation-delay: 110ms;
+  }
+  .tc-foto {
+    animation: tc-persiana 1100ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  }
+}
+@keyframes tc-persiana {
+  from {
+    --persiana: 0;
+  }
+}
+
+/* O anel de foco envolve o campo inteiro, não só o texto. */
+.tc-entrada:has(input:focus-visible) {
+  outline: 2px solid var(--nx-focus-ring);
+  outline-offset: 2px;
+}
+.tc-entrada input:focus-visible {
+  outline: none;
+}
