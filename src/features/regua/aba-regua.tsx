@@ -38,7 +38,7 @@ export function AbaRegua({
 
       <section aria-label="Passos da régua de e-mail" className="space-y-3">
         <div>
-          <h2 className="text-[15px] font-semibold text-[var(--nx-text)]">
+          <h2 className="font-display text-[20px] leading-[1.1] font-bold tracking-[-0.02em] text-[var(--nx-text)] md:text-[24px]">
             Lembretes automáticos por e-mail
           </h2>
           <p className="text-[13px] text-[var(--nx-text-body)]">
@@ -75,7 +75,7 @@ export function AbaRegua({
           <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nx-accent)]" aria-hidden="true" />
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-[15px] font-semibold text-[var(--nx-text)]">
+              <h2 className="font-display text-[20px] leading-[1.1] font-bold tracking-[-0.02em] text-[var(--nx-text)] md:text-[24px]">
                 Prévia do WhatsApp
               </h2>
               <span className="rounded-full border border-[var(--nx-border)] bg-[var(--nx-surface-muted)] px-2 py-0.5 text-[11px] font-semibold text-[var(--nx-text-strong)]">

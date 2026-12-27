@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardList } from "lucide-react";
+import { EstadoVazio } from "@/features/painel/estado-vazio";
 import type { ObrigacaoDoMesRow } from "@/lib/database.types";
 import { formatarMesTitulo } from "@/lib/dates";
 import { CardObrigacaoChecklist } from "./card-obrigacao-checklist";
@@ -23,26 +23,19 @@ export function AbaObrigacoes({
 }: AbaObrigacoesProps) {
   if (qtdClientesAtivos === 0) {
     return (
-      <div className="rounded-[8px] border border-dashed border-[var(--nx-border-strong)] bg-[var(--nx-surface-subtle)] p-8 text-center">
-        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[var(--nx-surface-brand)] text-[var(--nx-text)]">
-          <ClipboardList className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h2 className="mt-4 font-serif text-[20px] font-semibold text-[var(--nx-text)]">
-          As guias aparecem com seus clientes
-        </h2>
-        <p className="mx-auto mt-2 max-w-[440px] text-[14px] text-[var(--nx-text-body)]">
-          Cadastre clientes MEI, Simples ou Pessoa Física para acompanhar automaticamente DAS,
-          PGDAS, DCTFWeb, DEFIS e Carnê-Leão.
-        </p>
-      </div>
+      <EstadoVazio
+        titulo="As guias aparecem com seus clientes."
+        texto="Cadastre clientes MEI, Simples ou Pessoa Física para acompanhar automaticamente DAS, PGDAS, DCTFWeb, DEFIS e Carnê-Leão."
+        objeto="calculadora"
+      />
     );
   }
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-3">
-        <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-[14px] font-semibold text-[var(--nx-text)]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="font-display text-[20px] leading-[1.1] font-bold tracking-[-0.02em] text-[var(--nx-text)] md:text-[24px]">
             Guias e declarações de {formatarMesTitulo(mesIso).toLowerCase()}
           </h2>
           <span className="text-[12px] text-[var(--nx-text-muted)]">

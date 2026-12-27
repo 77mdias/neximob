@@ -5,16 +5,6 @@
  * A paleta é fixa (cores da marca), porque cada cena tem a sua cor: não segue o tema escuro do app.
  */
 
-@font-face {
-  font-family: "Bricolage Grotesque Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url("/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 /* Abertura das persianas nas fotos: 0 fechada, 1 aberta. */
 @property --persiana {
   syntax: "<number>";
@@ -31,7 +21,7 @@
   --verde: #0f5a3e;
   --margem: clamp(20px, 3.2vw, 64px);
   --topo: 64px;
-  --display: "Bricolage Grotesque Variable", var(--font-sans);
+  --display: var(--font-display);
 
   color-scheme: light;
   overflow-x: clip;
@@ -909,6 +899,58 @@
   align-items: center;
 }
 
+/* 8. Termos e Privacidade */
+.lp-legal-topo {
+  --nx-focus-ring: var(--vinho);
+
+  display: flex;
+  height: var(--topo);
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-inline: var(--margem);
+  font-size: 15px;
+}
+.lp-legal-topo img {
+  width: auto;
+  height: 28px;
+}
+.lp-legal {
+  display: grid;
+  gap: 40px;
+  padding: 7svh var(--margem) 14svh;
+}
+.lp-legal h1 {
+  font-size: clamp(2.8rem, 6.2vw, 7.5rem);
+}
+.lp-legal-titulo p {
+  margin-top: 18px;
+}
+.lp-legal-abertura {
+  max-width: 30em;
+  padding-bottom: 40px;
+  font-size: 1.15em;
+}
+.lp-legal section {
+  padding-block: 22px 34px;
+  border-top: 2px solid var(--grafite);
+}
+.lp .lp-legal h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.3rem, 2vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.lp-legal section p {
+  max-width: 38em;
+}
+.lp-legal section p a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Telas largas ---------- */
 @media (min-width: 900px) {
   .lp {
@@ -997,6 +1039,15 @@
   .lp-duvidas {
     grid-template-columns: 5fr 7fr;
     gap: 5vw;
+  }
+  .lp-legal {
+    grid-template-columns: 5fr 7fr;
+    gap: 5vw;
+  }
+  .lp-legal-titulo {
+    position: sticky;
+    top: 40px;
+    align-self: start;
   }
   .lp-duvidas h2 {
     position: sticky;

@@ -66,14 +66,14 @@ export function TabsAcessiveis<K extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(e) => handleKeyDown(index, e)}
-            className={`relative inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent px-2.5 pt-2.5 pb-3 text-[13.5px] transition-colors duration-150 md:px-3.5 md:text-[14px] ${
-              selected ? "font-semibold text-text" : "font-medium text-text-muted hover:text-text"
+            className={`relative inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent px-2.5 pt-2.5 pb-3 font-display text-[16px] tracking-[-0.02em] transition-colors duration-150 md:px-4 md:pb-4 md:text-[21px] ${
+              selected ? "font-bold text-text" : "font-semibold text-text-muted hover:text-text"
             }`}
           >
             <span>{tab.label}</span>
             {typeof tab.count === "number" ? (
               <span
-                className={`tabular-nums rounded-pill px-1.5 py-0.5 text-[11.5px] font-semibold ${
+                className={`tabular-nums rounded-pill px-1.5 py-0.5 font-sans text-[11.5px] font-semibold tracking-normal md:text-[13px] ${
                   selected ? "bg-accent-tint text-accent" : "bg-surface-muted text-text-strong"
                 }`}
               >
@@ -83,7 +83,7 @@ export function TabsAcessiveis<K extends string>({
             {selected ? (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-accent"
+                className="pointer-events-none absolute right-0 bottom-0 left-0 h-[3px] bg-accent"
               />
             ) : null}
           </button>

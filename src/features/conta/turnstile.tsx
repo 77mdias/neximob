@@ -97,7 +97,7 @@ export function useTurnstile(siteKey: string | null) {
       <div>
         <div ref={caixa} className="min-h-[65px]" />
         {falhou ? (
-          <p role="alert" className="mt-1 text-[12px] text-[var(--nx-status-overdue-fg)]">
+          <p role="alert" className="tc-erro">
             A verificação de segurança não carregou. Confira a conexão, desligue o bloqueador de anúncios nesta página e
             recarregue.
           </p>

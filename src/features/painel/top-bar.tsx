@@ -34,20 +34,20 @@ export function TopBar({
   const foraDoMesCorrente = mesIso !== mesCorrenteIso;
 
   return (
-    <header className="sticky top-0 z-30 flex h-[56px] items-center border-b border-[var(--nx-border)] bg-[var(--nx-header-bg)] backdrop-blur-md md:h-[64px]">
-      <div className="mx-auto flex w-full max-w-[1152px] items-center justify-between gap-3 px-4 md:px-8 lg:px-12">
+    <header className="sticky top-0 z-30 flex h-[56px] items-center bg-[var(--nx-surface-brand)] md:h-[72px]">
+      <div className="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-3 px-4 md:px-8 lg:px-12">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/"
             className="inline-flex shrink-0 items-center rounded-[6px] py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--nx-focus-ring)]"
             aria-label="Neximob — Início do painel"
           >
-            <BrandLogo variant="responsive" />
+            <BrandLogo />
           </Link>
 
           <nav
             aria-label="Mês de referência"
-            className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--nx-border)] bg-[var(--nx-surface-subtle)] p-0.5"
+            className="inline-flex items-center gap-1 rounded-[6px] bg-[var(--nx-bg)] p-0.5"
           >
             <button
               type="button"
@@ -93,7 +93,7 @@ export function TopBar({
           <button
             type="button"
             onClick={onNovoCliente}
-            className="hidden h-[36px] cursor-pointer items-center gap-1.5 rounded-[6px] border-[1.5px] border-[var(--nx-accent-border)] bg-[var(--nx-accent-btn-bg)] px-3.5 text-[13px] font-semibold whitespace-nowrap text-[var(--nx-accent-fg)] transition hover:bg-[var(--nx-accent-hover)] md:inline-flex"
+            className="hidden h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border-[1.5px] border-[var(--nx-accent-border)] bg-[var(--nx-accent-btn-bg)] px-[18px] text-[15px] font-semibold whitespace-nowrap text-[var(--nx-accent-fg)] transition hover:bg-[var(--nx-accent-hover)] md:inline-flex"
           >
             <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Novo cliente</span>

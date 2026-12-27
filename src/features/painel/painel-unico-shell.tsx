@@ -355,7 +355,7 @@ export function PainelUnicoShell({
 
       <main
         id="conteudo-principal"
-        className="mx-auto max-w-[1152px] space-y-6 px-4 pt-[22px] pb-[92px] md:px-8 md:pt-[30px] md:pb-14 lg:px-12"
+        className="pb-[92px] md:pb-14"
       >
         <ResumoMesStrip
           mesIso={dadosIniciais.mesIso}
@@ -377,75 +377,77 @@ export function PainelUnicoShell({
           onAbrirMeusDados={() => setModalMeusDadosAberto(true)}
         />
 
-        <nav aria-label="Navegação principal">
-          <TabsAcessiveis
-            tabs={tabs}
-            activeTab={abaAtiva}
-            onChange={handleMudarAba}
-            ariaLabel="Seções do painel mensal"
-          />
-        </nav>
-
-        <div
-          role="tabpanel"
-          id={`panel-${abaAtiva}`}
-          aria-labelledby={`tab-${abaAtiva}`}
-        >
-          {abaAtiva === "cobrancas" ? (
-            <AbaCobrancas
-              mesIso={dadosIniciais.mesIso}
-              hojeIso={dadosIniciais.hojeIso}
-              cobrancas={cobrancasOtimistas}
-              qtdClientesAtivos={dadosIniciais.qtdClientesAtivos}
-              filtro={filtro}
-              busca={busca}
-              pendenteId={pendenteId}
-              onMudarFiltro={handleMudarFiltro}
-              onMudarBusca={setBusca}
-              onNovoCliente={abrirNovoCliente}
-              onMarcarPago={(linha) => setCobrancaMarcarPago(linha)}
-              onDesfazerPago={(linha) => void handleDesfazerPago(linha)}
-              onCobrar={(linha) => setCobrancaCobrar(linha)}
-              onAjustarValor={(linha) => setCobrancaAjustar(linha)}
-              onVerEnvios={(linha) => setCobrancaEnvios(linha)}
-              onEditarCliente={(linha) => {
-                setClienteIdEdicao(linha.cliente_id);
-                setModalClienteAberto(true);
-              }}
-              onArquivarCliente={(linha) => setClienteParaArquivar(linha)}
-              onExcluirCliente={(linha) => setClienteParaExcluir(linha)}
+        <div className="mx-auto max-w-[1360px] px-4 pt-5 md:px-8 md:pt-8 lg:px-12">
+          <nav aria-label="Navegação principal">
+            <TabsAcessiveis
+              tabs={tabs}
+              activeTab={abaAtiva}
+              onChange={handleMudarAba}
+              ariaLabel="Seções do painel mensal"
             />
-          ) : null}
+          </nav>
 
-          {abaAtiva === "obrigacoes" ? (
-            <AbaObrigacoes
-              mesIso={dadosIniciais.mesIso}
-              obrigacoes={dadosIniciais.obrigacoes}
-              proximosPrazos={dadosIniciais.proximosPrazos}
-              qtdClientesAtivos={dadosIniciais.qtdClientesAtivos}
-              onAtualizarPainel={atualizarPainel}
-            />
-          ) : null}
+          <div
+            role="tabpanel"
+            id={`panel-${abaAtiva}`}
+            aria-labelledby={`tab-${abaAtiva}`}
+          >
+            {abaAtiva === "cobrancas" ? (
+              <AbaCobrancas
+                mesIso={dadosIniciais.mesIso}
+                hojeIso={dadosIniciais.hojeIso}
+                cobrancas={cobrancasOtimistas}
+                qtdClientesAtivos={dadosIniciais.qtdClientesAtivos}
+                filtro={filtro}
+                busca={busca}
+                pendenteId={pendenteId}
+                onMudarFiltro={handleMudarFiltro}
+                onMudarBusca={setBusca}
+                onNovoCliente={abrirNovoCliente}
+                onMarcarPago={(linha) => setCobrancaMarcarPago(linha)}
+                onDesfazerPago={(linha) => void handleDesfazerPago(linha)}
+                onCobrar={(linha) => setCobrancaCobrar(linha)}
+                onAjustarValor={(linha) => setCobrancaAjustar(linha)}
+                onVerEnvios={(linha) => setCobrancaEnvios(linha)}
+                onEditarCliente={(linha) => {
+                  setClienteIdEdicao(linha.cliente_id);
+                  setModalClienteAberto(true);
+                }}
+                onArquivarCliente={(linha) => setClienteParaArquivar(linha)}
+                onExcluirCliente={(linha) => setClienteParaExcluir(linha)}
+              />
+            ) : null}
 
-          {abaAtiva === "regua" ? (
-            <AbaRegua
-              mesIso={dadosIniciais.mesIso}
-              nomeContador={nomeContador}
-              chavePix={chavePix}
-              textoPendencia={textoPendencia}
-              passos={passosRegua}
-              onAtualizarChavePix={(nova) => {
-                setChavePix(nova);
-                router.refresh();
-              }}
-              onPassoSalvo={(atualizado) => {
-                setPassosRegua((prev) =>
-                  prev.map((p) => (p.id === atualizado.id ? atualizado : p)),
-                );
-              }}
-              onTextoPendenciaSalvo={(novo) => setTextoPendencia(novo)}
-            />
-          ) : null}
+            {abaAtiva === "obrigacoes" ? (
+              <AbaObrigacoes
+                mesIso={dadosIniciais.mesIso}
+                obrigacoes={dadosIniciais.obrigacoes}
+                proximosPrazos={dadosIniciais.proximosPrazos}
+                qtdClientesAtivos={dadosIniciais.qtdClientesAtivos}
+                onAtualizarPainel={atualizarPainel}
+              />
+            ) : null}
+
+            {abaAtiva === "regua" ? (
+              <AbaRegua
+                mesIso={dadosIniciais.mesIso}
+                nomeContador={nomeContador}
+                chavePix={chavePix}
+                textoPendencia={textoPendencia}
+                passos={passosRegua}
+                onAtualizarChavePix={(nova) => {
+                  setChavePix(nova);
+                  router.refresh();
+                }}
+                onPassoSalvo={(atualizado) => {
+                  setPassosRegua((prev) =>
+                    prev.map((p) => (p.id === atualizado.id ? atualizado : p)),
+                  );
+                }}
+                onTextoPendenciaSalvo={(novo) => setTextoPendencia(novo)}
+              />
+            ) : null}
+          </div>
         </div>
       </main>
 

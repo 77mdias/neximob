@@ -236,7 +236,7 @@
   --color-status-overdue-border: var(--nx-status-overdue-border);
 
   /* Famílias tipográficas (2 arquivos variáveis .woff2, font-display: swap) */
-  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
