@@ -4,6 +4,7 @@ import nextTs from "eslint-config-next/typescript";
 const config = [
   {
     ignores: [
+      ".claude/**",
       ".next/**",
       ".vinext/**",
       "dist/**",

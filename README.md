@@ -75,3 +75,5 @@ pnpm typecheck
 pnpm test
 pnpm build
 ```
+
+Testes por camada (a máquina de dev tem 16 GB): na edição, só o afetado (`pnpm exec vitest run --changed origin/main`); antes do PR, `lint`, `typecheck` e `test`; o build e os testes de banco ficam para o CI. Build na máquina de dev, só pela fila: `pesado -- pnpm build`. No PR, dizer o que rodou e o que ficou para o CI.
