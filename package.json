@@ -18,7 +18,7 @@
     "build": "vinext build",
     "preview": "wrangler dev --port 8787 --var NEXT_PUBLIC_SITE_URL:http://127.0.0.1:8787 --var NEXT_PUBLIC_TURNSTILE_SITE_KEY:",
     "deploy": "vinext build && wrangler deploy",
-    "lint": "eslint .",
+    "lint": "eslint . --cache --cache-location node_modules/.cache/eslint/",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
